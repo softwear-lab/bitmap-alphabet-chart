@@ -24,13 +24,21 @@
       padX: 'Pad X (sts)',
       padY: 'Pad Y (rows)',
       canvasWidth: 'Fixed Width (0 = auto, e.g. 24 or 60)',
-      autoKern: 'Smart Auto-Kerning (no touching diagonals)',
+      autoKern: 'Smart Auto-Kerning',
       invertPolarity: 'Invert Polarity (White text on Black)',
       glyphMap: 'Available Glyphs',
+      exportOptions: 'Export options',
+      exportMirrorKh930: 'Mirror PNG/BMP (KH-930)',
+      pngModeLabel: 'PNG style',
+      pngModeBitmap: '1:1 Bitmap',
+      pngModeGrid: 'Visual Grid',
+      exportBmp: '1-bit BMP',
+      exportSvg: 'Chart SVG',
+      copyPng: 'Copy PNG',
       downloadPng: 'Download 1-bit PNG',
-      downloadMirror: 'KH-930 Mirror PNG',
-      downloadSvg: 'Chart SVG',
+      downloadGridPng: 'Download Visual Grid PNG',
       openInChartGen: 'Open in Chart Generator',
+      help: 'Help',
       viewBrotherGrid: 'Brother Grid',
       viewKnitGauge: 'Knit Gauge (4:3)',
       showFloats: 'Floats',
@@ -39,9 +47,38 @@
       kh930Over: 'Over 200 sts',
       missingWarn: 'Skipped: ',
       toastDownloaded: 'Downloaded ',
+      toastCopiedPng: 'Copied 1-to-1 PNG to clipboard',
+      toastCopyFailed: 'Clipboard copy unsupported in this browser',
       toastSent: 'Sent bit-exact chart to Chart Generator',
       floatsSafe: 'Floats OK (max ',
-      floatsWarn: 'Floats >'
+      floatsWarn: 'Floats >',
+      tipMaxFloat: 'Consecutive stitches of one color before Fair Isle float warning highlights.',
+      tipCanvasWidth: 'Centers text inside an exact stitch width (e.g. 24 for punchcards or 60–200 for KH-930).',
+      tipAutoKern: 'Tightens letter pairs cleanly without allowing foreground pixels to touch diagonally.',
+      tipMirror: 'Flips 1-to-1 PNG & 1-bit BMP horizontally so lettering reads correctly on the knit side when worked purl-side facing you on Brother machines.',
+      helpTitle: 'Bitmap Alphabet Chart — Help',
+      helpTabGuide: 'Guide',
+      helpTabTips: 'Shortcuts & Tips',
+      helpS1Title: 'Type Text & Polish Diacritics',
+      helpS1Body: 'Enter single or multi-line words in <strong>Text to Knit</strong>. Click the quick-insert chips (<code>ą ć ę ł ń ó ś ź ż</code>) or expand <strong>Available Glyphs</strong> to insert any supported character.',
+      helpS2Title: 'Pick Font & Spacing',
+      helpS2Body: 'Switch between <strong>Script Italic 11</strong> (full upper/lowercase + digits + PL) and <strong>Crossbar Lower 11</strong> (decorative lowercase + PL). Open <strong>Spacing &amp; Fine-Tune</strong> to adjust kerning, padding, or lock a fixed KH-930 / 24-stitch punchcard width.',
+      helpS3Title: 'Check Floats & Knit Proportions',
+      helpS3Body: 'Toggle <strong>Knit Gauge (4:3)</strong> to preview real stockinette proportions and enable <strong>Floats</strong> to spot long Fair Isle carries (&gt;5 stitches).',
+      helpS4Title: 'Export for Brother KH-930 or Chart Generator',
+      helpS4Body: 'Expand <strong>Export options</strong> to mirror 1-to-1 PNG/BMP for Brother KH-930, download true <strong>1-bit BMP</strong> (img2track / AYAB), export numbered <strong>Chart SVG</strong> or <strong>Visual Grid PNG</strong>, copy to clipboard, or hand off directly to <strong>Chart Generator</strong>.',
+      helpShortcutsHeading: 'Keyboard Shortcuts',
+      scHelp: 'Open or close this Help modal (outside text box)',
+      scEsc: 'Close Help modal',
+      scZoom: 'Zoom preview in / out (outside text box)',
+      scZoomReset: 'Reset preview zoom to 100%',
+      helpMachineHeading: 'Brother KH-930 / KR-850 & AYAB Tips',
+      tipMachine1: '<strong>Mirroring text:</strong> On single-bed Brother machines the purl side faces you while knitting, so always enable <strong>Mirror PNG/BMP (KH-930)</strong> for legible right-side lettering.',
+      tipMachine2: '<strong>True 1-bit BMP:</strong> Exports an uncompressed 1bpp Windows BMP accepted natively by <code>img2track</code> and <code>AYAB</code> without color-depth warnings.',
+      tipMachine3: '<strong>200-needle limit:</strong> Watch the <code>KH-930 OK</code> badge in the footer; wrap long phrases onto 2 lines if width exceeds 200 stitches.',
+      helpFaqHeading: 'Troubleshooting',
+      faq1: '<strong>Skipped characters warning:</strong> <code>Crossbar Lower 11</code> has lowercase letters &amp; Polish diacritics only — switch to <code>Script Italic 11</code> for digits or uppercase letters.',
+      faq2: '<strong>Long Fair Isle floats between words:</strong> Reduce <strong>Word Space</strong> or knit lettering in Double-Bed Jacquard (KR-850) / Birdseye backing.'
     },
     pl: {
       textHeading: 'Tekst do Dziania',
@@ -58,13 +95,21 @@
       padX: 'Margines X (ocz.)',
       padY: 'Margines Y (rz.)',
       canvasWidth: 'Stała Szerokość (0 = auto, np. 24 lub 60)',
-      autoKern: 'Auto-Kerning (bez stykających przekątnych)',
+      autoKern: 'Auto-Kerning',
       invertPolarity: 'Odwróć Polaryzację (Biały tekst na czarnym)',
       glyphMap: 'Dostępne Znaki',
+      exportOptions: 'Opcje eksportu',
+      exportMirrorKh930: 'Lustro PNG/BMP (KH-930)',
+      pngModeLabel: 'Styl PNG',
+      pngModeBitmap: 'Bitmapa 1:1',
+      pngModeGrid: 'Siatka z Nr',
+      exportBmp: 'BMP 1-bit',
+      exportSvg: 'Schemat SVG',
+      copyPng: 'Kopiuj PNG',
       downloadPng: 'Pobierz PNG 1-bit',
-      downloadMirror: 'Lustro KH-930 PNG',
-      downloadSvg: 'Schemat SVG',
+      downloadGridPng: 'Pobierz Siatkę PNG',
       openInChartGen: 'Otwórz w Generatorze Schematów',
+      help: 'Pomoc',
       viewBrotherGrid: 'Siatka Brother',
       viewKnitGauge: 'Podgląd Dzianiny (4:3)',
       showFloats: 'Przeciągi',
@@ -73,9 +118,38 @@
       kh930Over: 'Ponad 200 ocz.',
       missingWarn: 'Pominięto: ',
       toastDownloaded: 'Pobrano ',
+      toastCopiedPng: 'Skopiowano PNG 1:1 do schowka',
+      toastCopyFailed: 'Kopiowanie obrazu nie jest wspierane w tej przeglądarce',
       toastSent: 'Wysłano schemat do Generatora Schematów',
       floatsSafe: 'Przeciągi OK (maks. ',
-      floatsWarn: 'Przeciągi >'
+      floatsWarn: 'Przeciągi >',
+      tipMaxFloat: 'Liczba kolejnych oczek jednego koloru, powyżej której pojawi się ostrzeżenie o długim przeciągu Fair Isle.',
+      tipCanvasWidth: 'Wyśrodkowuje napis w dokładnej liczbie oczek (np. 24 dla karty perforowanej lub 60–200 dla KH-930).',
+      tipAutoKern: 'Zacieśnia pary liter bez dopuszczania do stykania się pikseli po przekątnej.',
+      tipMirror: 'Odbija PNG 1:1 i BMP 1-bit w poziomie, aby napis był czytelny na prawej stronie dzianiny na maszynach Brother.',
+      helpTitle: 'Składacz Alfabetów — Pomoc',
+      helpTabGuide: 'Instrukcja',
+      helpTabTips: 'Skróty i Wskazówki',
+      helpS1Title: 'Wpisz Tekst i Polskie Znaki',
+      helpS1Body: 'Wpisz jedno- lub wieloliniowy napis w polu <strong>Tekst do Dziania</strong>. Kliknij przyciski (<code>ą ć ę ł ń ó ś ź ż</code>) lub rozwiń <strong>Dostępne Znaki</strong>, aby wstawić dowolną literę.',
+      helpS2Title: 'Wybierz Font i Odstępy',
+      helpS2Body: 'Przełączaj między <strong>Script Italic 11</strong> (wielkie/małe litery + cyfry + PL) a <strong>Crossbar Lower 11</strong> (ozdobne małe litery + PL). W <strong>Odstępy i Dostrajanie</strong> ustawisz kerning, marginesy lub stałą szerokość 24/60–200 oczek.',
+      helpS3Title: 'Sprawdź Przeciągi i Proporcje Dzianiny',
+      helpS3Body: 'Przełącz na <strong>Podgląd Dzianiny (4:3)</strong>, aby zobaczyć rzeczywiste proporcje oczek, oraz włącz <strong>Przeciągi</strong>, aby wyłapać nitki dłuższe niż 5 oczek.',
+      helpS4Title: 'Eksport dla Brother KH-930 lub Generatora',
+      helpS4Body: 'Rozwiń <strong>Opcje eksportu</strong>, aby włączyć lustrzane odbicie dla KH-930, pobrać <strong>BMP 1-bit</strong> (img2track / AYAB), <strong>Schemat SVG</strong> lub <strong>Siatkę PNG</strong>, skopiować obraz lub wysłać bezpośrednio do <strong>Generatora Schematów</strong>.',
+      helpShortcutsHeading: 'Skróty Klawiszowe',
+      scHelp: 'Otwórz lub zamknij okno Pomocy (poza polem tekstowym)',
+      scEsc: 'Zamknij okno Pomocy',
+      scZoom: 'Powiększ / pomniejsz podgląd (poza polem tekstowym)',
+      scZoomReset: 'Zresetuj powiększenie do 100%',
+      helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850 i AYAB',
+      tipMachine1: '<strong>Odbicie lustrzane napisów:</strong> Na jednołożowej maszynie Brother widzisz lewą stronę dzianiny — zawsze włącz <strong>Lustro PNG/BMP (KH-930)</strong>, aby tekst był czytelny po prawej stronie.',
+      tipMachine2: '<strong>Prawdziwe BMP 1-bit:</strong> Zapisuje nieskompresowany 1-bitowy plik Windows BMP akceptowany bezpośrednio przez <code>img2track</code> i <code>AYAB</code>.',
+      tipMachine3: '<strong>Limit 200 igieł:</strong> Kontroluj etykietę <code>KH-930 OK</code> w stopce; podziel długi napis na 2 linie, jeśli przekracza 200 oczek.',
+      helpFaqHeading: 'Rozwiązywanie Problemów',
+      faq1: '<strong>Ostrzeżenie o pominiętych znakach:</strong> <code>Crossbar Lower 11</code> zawiera tylko małe litery i polskie znaki — użyj <code>Script Italic 11</code> dla cyfr i wielkich liter.',
+      faq2: '<strong>Długie przeciągi między wyrazami:</strong> Zmniejsz <strong>Spację</strong> lub dziergaj napis jako żakard dwułożowy (KR-850).'
     }
   };
 
@@ -84,6 +158,7 @@
   let activeFontKey = 'script-italic-11';
   let activeAlign = 'center';
   let activeView = 'grid';
+  let activePngStyle = 'bitmap';
   let zoomLevel = 1.0;
   let lastGrid = [];
   let lastFloatStats = null;
@@ -93,6 +168,13 @@
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+  }
+
+  function updatePrimaryDownloadLabel() {
+    const lbl = document.getElementById('btn-download-png-label');
+    if (lbl) {
+      lbl.textContent = activePngStyle === 'grid' ? t('downloadGridPng') : t('downloadPng');
+    }
   }
 
   function applyTheme(theme) {
@@ -112,8 +194,17 @@
       const k = el.getAttribute('data-i18n');
       if (k) el.textContent = t(k);
     });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (k) el.innerHTML = t(k);
+    });
+    document.querySelectorAll('[data-tip-i18n]').forEach(el => {
+      const k = el.getAttribute('data-tip-i18n');
+      if (k) el.setAttribute('data-tip', t(k));
+    });
     const langBtn = document.getElementById('lang-toggle-btn');
     if (langBtn) langBtn.textContent = currentLang.toUpperCase();
+    updatePrimaryDownloadLabel();
     updateReadouts();
     if (broadcast) {
       try {
@@ -140,6 +231,55 @@
       applyLanguage(e.newValue, false);
     }
   });
+
+  // --- True Uncompressed 1-bit Windows BMP Encoder (img2track / AYAB / Brother KH-930) ---
+  function encode1BitBMP(grid) {
+    const h = grid.length;
+    const w = h ? grid[0].length : 0;
+    const rowStride = Math.ceil(w / 32) * 4;
+    const pixelBytes = rowStride * h;
+    const fileSize = 62 + pixelBytes;
+    const buf = new ArrayBuffer(fileSize);
+    const view = new DataView(buf);
+    const bytes = new Uint8Array(buf);
+
+    // BITMAPFILEHEADER (14 bytes)
+    view.setUint8(0, 0x42); // 'B'
+    view.setUint8(1, 0x4D); // 'M'
+    view.setUint32(2, fileSize, true);
+    view.setUint32(6, 0, true);
+    view.setUint32(10, 62, true); // pixel data offset
+
+    // BITMAPINFOHEADER (40 bytes)
+    view.setUint32(14, 40, true);
+    view.setInt32(18, w, true);
+    view.setInt32(22, h, true); // bottom-up positive height
+    view.setUint16(26, 1, true); // planes
+    view.setUint16(28, 1, true); // 1 bit per pixel
+    view.setUint32(30, 0, true); // BI_RGB uncompressed
+    view.setUint32(34, pixelBytes, true);
+    view.setInt32(38, 2835, true); // 72 DPI
+    view.setInt32(42, 2835, true);
+    view.setUint32(46, 2, true); // colors used
+    view.setUint32(50, 2, true); // important colors
+
+    // Palette: index 0 = Black (0,0,0), index 1 = White (255,255,255)
+    bytes[54] = 0; bytes[55] = 0; bytes[56] = 0; bytes[57] = 0;
+    bytes[58] = 255; bytes[59] = 255; bytes[60] = 255; bytes[61] = 0;
+
+    // Pixel data bottom-up (row 0 in BMP = bottom row h-1 in image)
+    for (let y = 0; y < h; y++) {
+      const srcRow = grid[h - 1 - y];
+      const rowOffset = 62 + y * rowStride;
+      for (let x = 0; x < w; x++) {
+        // grid[y][x] === 1 is foreground (black = palette index 0), 0 is background (white = index 1)
+        if (srcRow[x] === 0) {
+          bytes[rowOffset + (x >> 3)] |= (0x80 >> (x & 7));
+        }
+      }
+    }
+    return new Blob([buf], { type: 'image/bmp' });
+  }
 
   // --- Deterministic Typesetting Engine ---
   function getActiveFont() {
@@ -323,7 +463,6 @@
     const longRuns = [];
     for (let y = 0; y < h; y++) {
       const row = grid[y];
-      // Check if row has both colors (solid 1-color row has no Fair Isle float carry)
       let has0 = false, has1 = false;
       for (let x = 0; x < w; x++) {
         if (row[x]) has1 = true; else has0 = true;
@@ -357,6 +496,89 @@
     });
   }
 
+  function drawBrotherGridToCanvas(canvas, grid, opts = {}) {
+    const h = grid.length;
+    const w = h ? grid[0].length : 0;
+    const cell = opts.cell || 14;
+    const marginLeft = 36;
+    const marginRight = 14;
+    const marginTop = 14;
+    const marginBottom = 30;
+    const isLight = opts.forceLight ? true : (currentTheme === 'light');
+    const fgColor = '#141115';
+    const bgColor = '#faf7f9';
+
+    canvas.width = marginLeft + w * cell + marginRight;
+    canvas.height = marginTop + h * cell + marginBottom;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = opts.forceLight ? '#ffffff' : (isLight ? '#f4eef2' : '#1b161b');
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        ctx.fillStyle = grid[y][x] ? fgColor : bgColor;
+        ctx.fillRect(marginLeft + x * cell, marginTop + y * cell, cell, cell);
+      }
+    }
+
+    if (opts.showFloats && lastFloatStats) {
+      const floatCheck = analyzeFloats(grid, lastFloatStats.limit);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.42)';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.5;
+      for (const run of floatCheck.longRuns) {
+        const rx = marginLeft + run.x0 * cell;
+        const ry = marginTop + run.y * cell;
+        ctx.fillRect(rx, ry, run.len * cell, cell);
+        ctx.strokeRect(rx + 0.5, ry + 0.5, run.len * cell - 1, cell - 1);
+      }
+    }
+
+    for (let x = 0; x <= w; x++) {
+      const px = marginLeft + x * cell + 0.5;
+      const isMajor = (x === 0 || x === w || x % 10 === 0);
+      const isFive = !isMajor && x % 5 === 0;
+      ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
+      ctx.lineWidth = isMajor ? 1.4 : 1;
+      ctx.beginPath();
+      ctx.moveTo(px, marginTop);
+      ctx.lineTo(px, marginTop + h * cell);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= h; y++) {
+      const py = marginTop + y * cell + 0.5;
+      const knitRow = h - y;
+      const isMajor = (y === 0 || y === h || knitRow % 10 === 0);
+      const isFive = !isMajor && knitRow % 5 === 0;
+      ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
+      ctx.lineWidth = isMajor ? 1.4 : 1;
+      ctx.beginPath();
+      ctx.moveTo(marginLeft, py);
+      ctx.lineTo(marginLeft + w * cell, py);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = isLight ? '#574853' : '#b8a8b4';
+    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let y = 0; y < h; y++) {
+      const knitRow = h - y;
+      if (knitRow === 1 || knitRow === h || knitRow % 5 === 0) {
+        ctx.fillText(String(knitRow), marginLeft - 6, marginTop + (y + 0.5) * cell);
+      }
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let x = 0; x < w; x++) {
+      const colNum = x + 1;
+      if (colNum === 1 || colNum === w || colNum % 5 === 0) {
+        ctx.fillText(String(colNum), marginLeft + (x + 0.5) * cell, marginTop + h * cell + 7);
+      }
+    }
+  }
+
   function renderCanvas() {
     const canvas = document.getElementById('chart-canvas');
     if (!canvas || !lastGrid.length) return;
@@ -366,93 +588,13 @@
     const h = grid.length;
     const w = grid[0].length;
 
-    const ctx = canvas.getContext('2d');
-    const isLight = currentTheme === 'light';
-    const fgColor = '#141115';
-    const bgColor = '#faf7f9';
-
     if (activeView === 'grid') {
       const baseCell = Math.max(8, Math.min(20, Math.floor(760 / Math.max(w, 24))));
       const cell = Math.max(4, Math.round(baseCell * zoomLevel));
-      const marginLeft = 36;
-      const marginRight = 14;
-      const marginTop = 14;
-      const marginBottom = 30;
-
-      canvas.width = marginLeft + w * cell + marginRight;
-      canvas.height = marginTop + h * cell + marginBottom;
-
-      ctx.fillStyle = isLight ? '#f4eef2' : '#1b161b';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Cells
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          ctx.fillStyle = grid[y][x] ? fgColor : bgColor;
-          ctx.fillRect(marginLeft + x * cell, marginTop + y * cell, cell, cell);
-        }
-      }
-
-      // Float warning overlay
-      if (showFloats && lastFloatStats) {
-        const floatCheck = analyzeFloats(grid, lastFloatStats.limit);
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.42)';
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 1.5;
-        for (const run of floatCheck.longRuns) {
-          const rx = marginLeft + run.x0 * cell;
-          const ry = marginTop + run.y * cell;
-          ctx.fillRect(rx, ry, run.len * cell, cell);
-          ctx.strokeRect(rx + 0.5, ry + 0.5, run.len * cell - 1, cell - 1);
-        }
-      }
-
-      // Gridlines (Brother style: bottom-up rows, 5/10 major accents)
-      for (let x = 0; x <= w; x++) {
-        const px = marginLeft + x * cell + 0.5;
-        const isMajor = (x === 0 || x === w || x % 10 === 0);
-        const isFive = !isMajor && x % 5 === 0;
-        ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
-        ctx.lineWidth = isMajor ? 1.4 : 1;
-        ctx.beginPath();
-        ctx.moveTo(px, marginTop);
-        ctx.lineTo(px, marginTop + h * cell);
-        ctx.stroke();
-      }
-      for (let y = 0; y <= h; y++) {
-        const py = marginTop + y * cell + 0.5;
-        const knitRow = h - y;
-        const isMajor = (y === 0 || y === h || knitRow % 10 === 0);
-        const isFive = !isMajor && knitRow % 5 === 0;
-        ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
-        ctx.lineWidth = isMajor ? 1.4 : 1;
-        ctx.beginPath();
-        ctx.moveTo(marginLeft, py);
-        ctx.lineTo(marginLeft + w * cell, py);
-        ctx.stroke();
-      }
-
-      // Row numbers (bottom-up knit order) & column numbers
-      ctx.fillStyle = isLight ? '#574853' : '#b8a8b4';
-      ctx.font = '600 10px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      for (let y = 0; y < h; y++) {
-        const knitRow = h - y;
-        if (knitRow === 1 || knitRow === h || knitRow % 5 === 0) {
-          ctx.fillText(String(knitRow), marginLeft - 6, marginTop + (y + 0.5) * cell);
-        }
-      }
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      for (let x = 0; x < w; x++) {
-        const colNum = x + 1;
-        if (colNum === 1 || colNum === w || colNum % 5 === 0) {
-          ctx.fillText(String(colNum), marginLeft + (x + 0.5) * cell, marginTop + h * cell + 7);
-        }
-      }
+      drawBrotherGridToCanvas(canvas, grid, { cell, showFloats });
     } else {
-      // Knitted Gauge Preview (4:3 stockinette aspect: stitch width = 1.333 * stitch height)
+      const ctx = canvas.getContext('2d');
+      const isLight = currentTheme === 'light';
       const baseH = Math.max(6, Math.min(16, Math.floor(620 / Math.max(w, 24))));
       const stH = Math.max(4, Math.round(baseH * zoomLevel));
       const stW = Math.max(5, Math.round(stH * 1.333));
@@ -471,7 +613,6 @@
           ctx.fillStyle = isFg ? '#241a22' : '#f3ece4';
           ctx.fillRect(cx, cy, stW, stH);
 
-          // Subtle knitted V-stitch texture
           ctx.strokeStyle = isFg ? 'rgba(255,255,255,0.12)' : 'rgba(60,40,55,0.12)';
           ctx.lineWidth = Math.max(1, stH * 0.14);
           ctx.beginPath();
@@ -566,7 +707,7 @@
     rebuildChart();
   }
 
-  function build1BitPngDataUrl(mirror) {
+  function build1BitPngCanvas(mirror) {
     const grid = getDisplayGrid(lastGrid, mirror);
     const h = grid.length;
     const w = h ? grid[0].length : 0;
@@ -588,12 +729,21 @@
       }
     }
     ctx.putImageData(imgData, 0, 0);
+    return { canvas: c, dataUrl: c.toDataURL('image/png'), w, h };
+  }
+
+  function buildVisualGridPngDataUrl() {
+    if (!lastGrid.length) return null;
+    const h = lastGrid.length;
+    const w = lastGrid[0].length;
+    const c = document.createElement('canvas');
+    drawBrotherGridToCanvas(c, lastGrid, { cell: 16, forceLight: true, showFloats: false });
     return { dataUrl: c.toDataURL('image/png'), w, h };
   }
 
   function buildChartSvg() {
-    const mirror = Boolean(document.getElementById('chk-preview-mirror').checked);
-    const grid = getDisplayGrid(lastGrid, mirror);
+    // Human-readable numbered SVG always exports right-side-up (un-mirrored)
+    const grid = lastGrid;
     const h = grid.length;
     const w = h ? grid[0].length : 0;
     const cell = 14;
@@ -645,7 +795,7 @@
     el.querySelector('.toast-message').textContent = msg;
     el.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
   function slugifyText() {
@@ -653,7 +803,47 @@
     return raw.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || 'alphabet';
   }
 
+  // Expose encoder for automated verification
+  window.__encode1BitBMP = () => {
+    const mirror = Boolean(document.getElementById('chk-export-mirror')?.checked);
+    return encode1BitBMP(getDisplayGrid(lastGrid, mirror));
+  };
+
+  // --- 2-Tab Help Modal ---
+  function setupHelpModal() {
+    const modal = document.getElementById('help-modal');
+    if (!modal) return;
+    const openModal = () => modal.classList.remove('hidden');
+    const closeModal = () => modal.classList.add('hidden');
+    const toggleModal = () => modal.classList.toggle('hidden');
+
+    ['btn-help', 'btn-help-header'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', openModal);
+    });
+    const closeBtn = document.getElementById('btn-close-modal');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    modal.querySelectorAll('.help-tab-btn').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.getAttribute('data-help-tab');
+        modal.querySelectorAll('.help-tab-btn').forEach(b => {
+          const on = b === tabBtn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        modal.querySelectorAll('.help-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `help-panel-${target}`);
+        });
+      });
+    });
+
+    return { openModal, closeModal, toggleModal, isOpen: () => !modal.classList.contains('hidden') };
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    const helpCtrl = setupHelpModal();
     applyTheme(currentTheme);
     let savedLang = 'en';
     try {
@@ -696,6 +886,15 @@
       });
     });
 
+    // PNG style switch (1:1 Bitmap vs Visual Grid)
+    document.querySelectorAll('#png-style-switch .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePngStyle = btn.getAttribute('data-png-style') || 'bitmap';
+        document.querySelectorAll('#png-style-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        updatePrimaryDownloadLabel();
+      });
+    });
+
     // Fine-tune controls
     ['input-gap', 'input-space', 'input-line-gap', 'input-max-float', 'input-pad-x', 'input-pad-y', 'input-canvas-width'].forEach(id => {
       const el = document.getElementById(id);
@@ -734,29 +933,71 @@
     document.getElementById('btn-zoom-in').addEventListener('click', () => updateZoom(zoomLevel + 0.25));
     document.getElementById('zoom-val').addEventListener('click', () => updateZoom(1.0));
 
-    // Exports
+    // Global keyboard shortcuts (?, Esc, +, -, 0)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && helpCtrl && helpCtrl.isOpen()) {
+        helpCtrl.closeModal();
+        return;
+      }
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === '?') {
+        e.preventDefault();
+        if (helpCtrl) helpCtrl.toggleModal();
+      } else if (e.key === '+' || e.key === '=') {
+        updateZoom(zoomLevel + 0.25);
+      } else if (e.key === '-') {
+        updateZoom(zoomLevel - 0.25);
+      } else if (e.key === '0') {
+        updateZoom(1.0);
+      }
+    });
+
+    // Primary PNG Download (respects Mirror KH-930 & 1:1 vs Visual Grid)
     document.getElementById('btn-download-png').addEventListener('click', () => {
-      const exp = build1BitPngDataUrl(false);
-      if (!exp) return;
-      const fn = `${slugifyText()}_${exp.w}x${exp.h}_1bit.png`;
+      const mirror = Boolean(document.getElementById('chk-export-mirror')?.checked);
+      if (activePngStyle === 'grid') {
+        const exp = buildVisualGridPngDataUrl();
+        if (!exp) return;
+        const fn = `${slugifyText()}_${exp.w}x${exp.h}_grid.png`;
+        const a = document.createElement('a');
+        a.download = fn;
+        a.href = exp.dataUrl;
+        a.click();
+        showToast(t('toastDownloaded') + fn);
+      } else {
+        const exp = build1BitPngCanvas(mirror);
+        if (!exp) return;
+        const suffix = mirror ? '_kh930_mirror' : '_1bit';
+        const fn = `${slugifyText()}_${exp.w}x${exp.h}${suffix}.png`;
+        const a = document.createElement('a');
+        a.download = fn;
+        a.href = exp.dataUrl;
+        a.click();
+        showToast(t('toastDownloaded') + fn);
+      }
+    });
+
+    // True 1-bit BMP Download (respects Mirror KH-930)
+    document.getElementById('btn-download-bmp').addEventListener('click', () => {
+      if (!lastGrid.length) return;
+      const mirror = Boolean(document.getElementById('chk-export-mirror')?.checked);
+      const grid = getDisplayGrid(lastGrid, mirror);
+      const blob = encode1BitBMP(grid);
+      const h = grid.length;
+      const w = grid[0].length;
+      const suffix = mirror ? '_kh930_mirror' : '_1bit';
+      const fn = `${slugifyText()}_${w}x${h}${suffix}.bmp`;
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.download = fn;
-      a.href = exp.dataUrl;
+      a.href = url;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(t('toastDownloaded') + fn);
     });
 
-    document.getElementById('btn-download-mirror').addEventListener('click', () => {
-      const exp = build1BitPngDataUrl(true);
-      if (!exp) return;
-      const fn = `${slugifyText()}_${exp.w}x${exp.h}_kh930_mirror.png`;
-      const a = document.createElement('a');
-      a.download = fn;
-      a.href = exp.dataUrl;
-      a.click();
-      showToast(t('toastDownloaded') + fn);
-    });
-
+    // Numbered SVG Download (always human-readable right-side-up)
     document.getElementById('btn-download-svg').addEventListener('click', () => {
       const svg = buildChartSvg();
       const h = lastGrid.length;
@@ -772,8 +1013,26 @@
       showToast(t('toastDownloaded') + fn);
     });
 
+    // Copy 1:1 PNG to Clipboard
+    document.getElementById('btn-copy-png').addEventListener('click', () => {
+      const mirror = Boolean(document.getElementById('chk-export-mirror')?.checked);
+      const exp = build1BitPngCanvas(mirror);
+      if (!exp) return;
+      if (navigator.clipboard && window.ClipboardItem) {
+        exp.canvas.toBlob((blob) => {
+          if (!blob) return;
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+            .then(() => showToast(t('toastCopiedPng')))
+            .catch(() => showToast(t('toastCopyFailed')));
+        }, 'image/png');
+      } else {
+        showToast(t('toastCopyFailed'));
+      }
+    });
+
+    // Hub Handoff -> Knitting Chart Generator
     document.getElementById('btn-send-to-chartgen').addEventListener('click', () => {
-      const exp = build1BitPngDataUrl(false);
+      const exp = build1BitPngCanvas(false);
       if (!exp) return;
       try {
         window.parent.postMessage({

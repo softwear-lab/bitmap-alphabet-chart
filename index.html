@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="app-container">
@@ -45,6 +45,9 @@
         <h1>bitmap-alphabet-chart</h1>
         <div class="header-right-controls">
           <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language" title="Switch language (EN / PL)">EN</button>
+          <button type="button" class="icon-btn" id="btn-help-header" aria-label="Help &amp; Shortcuts (?)" title="Help &amp; Shortcuts (?)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
           <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
             <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </button>
@@ -125,7 +128,10 @@ Lab</textarea>
                   <input type="number" id="input-line-gap" value="3" min="1" max="16">
                 </label>
                 <label class="num-field">
-                  <span data-i18n="maxFloat">Max Float (sts)</span>
+                  <span class="label-with-tip">
+                    <span data-i18n="maxFloat">Max Float (sts)</span>
+                    <span class="sl-tip" tabindex="0" data-tip-i18n="tipMaxFloat" data-tip="Consecutive stitches of one color before Fair Isle float warning highlights.">?</span>
+                  </span>
                   <input type="number" id="input-max-float" value="5" min="2" max="20">
                 </label>
               </div>
@@ -140,12 +146,18 @@ Lab</textarea>
                 </label>
               </div>
               <label class="num-field">
-                <span data-i18n="canvasWidth">Fixed Width (0 = auto, e.g. 24 or 60)</span>
+                <span class="label-with-tip">
+                  <span data-i18n="canvasWidth">Fixed Width (0 = auto, e.g. 24 or 60)</span>
+                  <span class="sl-tip" tabindex="0" data-tip-i18n="tipCanvasWidth" data-tip="Centers text inside an exact stitch width (e.g. 24 for punchcards or 60–200 for KH-930).">?</span>
+                </span>
                 <input type="number" id="input-canvas-width" value="0" min="0" max="200">
               </label>
               <label class="checkbox-row">
                 <input type="checkbox" id="chk-auto-kern" checked>
-                <span data-i18n="autoKern">Smart Auto-Kerning (no touching diagonals)</span>
+                <span class="label-with-tip">
+                  <span data-i18n="autoKern">Smart Auto-Kerning</span>
+                  <span class="sl-tip" tabindex="0" data-tip-i18n="tipAutoKern" data-tip="Tightens letter pairs cleanly without allowing foreground pixels to touch diagonally.">?</span>
+                </span>
               </label>
               <label class="checkbox-row">
                 <input type="checkbox" id="chk-invert">
@@ -166,29 +178,62 @@ Lab</textarea>
 
         </div>
 
-        <!-- Sticky Export Footer -->
+        <!-- Unified Sticky Export & Help Footer -->
         <footer class="sidebar-sticky-footer">
+          <details class="export-options-details" id="export-options-details">
+            <summary class="export-options-summary">
+              <span data-i18n="exportOptions">Export options</span>
+              <svg class="sl-icon sl-icon-sm summary-chevron" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </summary>
+            <div class="export-options-body">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-export-mirror">
+                <span class="label-with-tip">
+                  <span data-i18n="exportMirrorKh930">Mirror PNG/BMP (KH-930)</span>
+                  <span class="sl-tip" tabindex="0" data-tip-i18n="tipMirror" data-tip="Flips 1-to-1 PNG & 1-bit BMP horizontally so lettering reads correctly on the knit side when worked purl-side facing you on Brother machines.">?</span>
+                </span>
+              </label>
+              <div class="export-mode-row">
+                <span class="field-label" data-i18n="pngModeLabel">PNG style</span>
+                <div class="seg-switch seg-switch-2" id="png-style-switch" role="radiogroup" aria-label="PNG Export Style">
+                  <button type="button" class="seg-btn active" data-png-style="bitmap" data-i18n="pngModeBitmap">1:1 Bitmap</button>
+                  <button type="button" class="seg-btn" data-png-style="grid" data-i18n="pngModeGrid">Visual Grid</button>
+                </div>
+              </div>
+              <div class="export-utility-row">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-download-bmp" title="True 1-bit Windows BMP for Brother KH-930 / img2track / AYAB">
+                  <span data-i18n="exportBmp">1-bit BMP</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-download-svg" title="Scalable numbered stitch chart SVG">
+                  <span data-i18n="exportSvg">Chart SVG</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-png" title="Copy 1-to-1 PNG image to clipboard">
+                  <span data-i18n="copyPng">Copy PNG</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
           <div class="export-stack">
             <button type="button" class="btn btn-primary btn-full" id="btn-download-png">
               <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="downloadPng">Download 1-bit PNG</span>
+              <span id="btn-download-png-label" data-i18n="downloadPng">Download 1-bit PNG</span>
             </button>
-            <div class="export-secondary-row">
-              <button type="button" class="btn btn-secondary btn-xs" id="btn-download-mirror" title="Horizontally mirrored 1-bit PNG for Brother KH-930">
-                <span data-i18n="downloadMirror">KH-930 Mirror PNG</span>
-              </button>
-              <button type="button" class="btn btn-secondary btn-xs" id="btn-download-svg" title="Scalable numbered stitch chart SVG">
-                <span data-i18n="downloadSvg">Chart SVG</span>
-              </button>
-            </div>
             <button type="button" class="btn btn-secondary btn-handoff" id="btn-send-to-chartgen" title="Open this bit-exact chart directly in Knitting Chart Generator">
               <span data-i18n="openInChartGen">Open in Chart Generator</span>
               <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
           </div>
+
           <div class="sidebar-footer-meta">
-            <span class="export-dim-note" id="export-dim-note">0 × 0 sts</span>
-            <span class="kh930-pill ok" id="kh930-pill">KH-930 OK</span>
+            <div class="footer-meta-left">
+              <span class="export-dim-note" id="export-dim-note">0 × 0 sts</span>
+              <span class="kh930-pill ok" id="kh930-pill">KH-930 OK</span>
+            </div>
+            <button type="button" class="footer-help-btn" id="btn-help" title="Help &amp; Shortcuts (?)">
+              <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span data-i18n="help">Help</span>
+            </button>
           </div>
         </footer>
       </aside>
@@ -226,12 +271,91 @@ Lab</textarea>
     </main>
   </div>
 
+  <!-- 2-Tab Help & Shortcuts Modal -->
+  <div id="help-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-content">
+      <div class="modal-header-row">
+        <h2 id="help-modal-title" data-i18n="helpTitle">Bitmap Alphabet Chart — Help</h2>
+        <button class="icon-btn modal-close" id="btn-close-modal" type="button" aria-label="Close modal">
+          <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="help-tabs" role="tablist">
+        <button type="button" class="help-tab-btn active" data-help-tab="guide" role="tab" aria-selected="true" data-i18n="helpTabGuide">Guide</button>
+        <button type="button" class="help-tab-btn" data-help-tab="tips" role="tab" aria-selected="false" data-i18n="helpTabTips">Shortcuts &amp; Tips</button>
+      </div>
+
+      <div class="modal-body help-panel" id="help-panel-guide">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS1Title">Type Text &amp; Polish Diacritics</h3>
+            <p data-i18n-html="helpS1Body">Enter single or multi-line words in <strong>Text to Knit</strong>. Click the quick-insert chips (<code>ą ć ę ł ń ó ś ź ż</code>) or expand <strong>Available Glyphs</strong> to insert any supported character.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS2Title">Pick Font &amp; Spacing</h3>
+            <p data-i18n-html="helpS2Body">Switch between <strong>Script Italic 11</strong> (full upper/lowercase + digits + PL) and <strong>Crossbar Lower 11</strong> (decorative lowercase + PL). Open <strong>Spacing &amp; Fine-Tune</strong> to adjust kerning, padding, or lock a fixed KH-930 / 24-stitch punchcard width.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS3Title">Check Floats &amp; Knit Proportions</h3>
+            <p data-i18n-html="helpS3Body">Toggle <strong>Knit Gauge (4:3)</strong> to preview real stockinette proportions and enable <strong>Floats</strong> to spot long Fair Isle carries (&gt;5 stitches).</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS4Title">Export for Brother KH-930 or Chart Generator</h3>
+            <p data-i18n-html="helpS4Body">Expand <strong>Export options</strong> to mirror 1-to-1 PNG/BMP for Brother KH-930, download true <strong>1-bit BMP</strong> (img2track / AYAB), export numbered <strong>Chart SVG</strong> or <strong>Visual Grid PNG</strong>, copy to clipboard, or hand off directly to <strong>Chart Generator</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body help-panel hidden" id="help-panel-tips">
+        <div class="help-section">
+          <h3 data-i18n="helpShortcutsHeading">Keyboard Shortcuts</h3>
+          <table class="shortcut-table">
+            <tbody>
+              <tr><td><kbd>?</kbd></td><td data-i18n="scHelp">Open or close this Help modal (outside text box)</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td data-i18n="scEsc">Close Help modal</td></tr>
+              <tr><td><kbd>+</kbd> / <kbd>-</kbd></td><td data-i18n="scZoom">Zoom preview in / out (outside text box)</td></tr>
+              <tr><td><kbd>0</kbd></td><td data-i18n="scZoomReset">Reset preview zoom to 100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="helpMachineHeading">Brother KH-930 / KR-850 &amp; AYAB Tips</h3>
+          <ul class="help-list">
+            <li data-i18n-html="tipMachine1"><strong>Mirroring text:</strong> On single-bed Brother machines the purl side faces you while knitting, so always enable <strong>Mirror PNG/BMP (KH-930)</strong> for legible right-side lettering.</li>
+            <li data-i18n-html="tipMachine2"><strong>True 1-bit BMP:</strong> Exports an uncompressed 1bpp Windows BMP accepted natively by <code>img2track</code> and <code>AYAB</code> without color-depth warnings.</li>
+            <li data-i18n-html="tipMachine3"><strong>200-needle limit:</strong> Watch the <code>KH-930 OK</code> badge in the footer; wrap long phrases onto 2 lines if width exceeds 200 stitches.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="helpFaqHeading">Troubleshooting</h3>
+          <ul class="help-list">
+            <li data-i18n-html="faq1"><strong>Skipped characters warning:</strong> <code>Crossbar Lower 11</code> has lowercase letters &amp; Polish diacritics only — switch to <code>Script Italic 11</code> for digits or uppercase letters.</li>
+            <li data-i18n-html="faq2"><strong>Long Fair Isle floats between words:</strong> Reduce <strong>Word Space</strong> or knit lettering in Double-Bed Jacquard (KR-850) / Birdseye backing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="sl-toast" id="toast" data-type="success" role="status" aria-live="polite">
     <span class="toast-message"></span>
   </div>
 
   <script src="fonts-data.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""End-to-end Playwright smoke test for softwear-lab/bitmap-alphabet-chart."""
+"""End-to-end Playwright smoke & export test for softwear-lab/bitmap-alphabet-chart."""
 
 import http.server
+import io
 import socketserver
 import sys
 import threading
 from pathlib import Path
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +31,7 @@ def run_suite() -> int:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
-            page = browser.new_page(viewport={"width": 1440, "height": 900})
+            page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
             page_errors = []
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
@@ -62,7 +64,47 @@ def run_suite() -> int:
             page.wait_for_timeout(120)
             print(f"[PASS] Knit Gauge view, Floats overlay ({page.inner_text('#float-warning-pill')!r}) & Mirror preview")
 
-            # 4. EN / PL toggle + theme toggle
+            # 4. 2-Tab Help Modal via '?' shortcut & Esc close
+            page.locator("body").click(position={"x": 10, "y": 10})
+            page.keyboard.press("?")
+            page.wait_for_timeout(120)
+            assert page.is_visible("#help-modal"), "'?' shortcut did not open Help modal"
+            page.click(".help-tab-btn[data-help-tab='tips']")
+            page.wait_for_timeout(100)
+            assert page.is_visible("#help-panel-tips"), "Shortcuts & Tips tab did not activate"
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            assert not page.is_visible("#help-modal"), "Esc did not close Help modal"
+            print("[PASS] 2-Tab Help Modal (? shortcut, Shortcuts & Tips tab, Esc close)")
+
+            # 5. Export options drawer: Mirror KH-930 + True 1-bit BMP verified via PIL + Visual Grid PNG + Chart SVG
+            page.click("#export-options-details > summary")
+            page.wait_for_timeout(120)
+            page.check("#chk-export-mirror")
+            with page.expect_download() as dl_bmp:
+                page.click("#btn-download-bmp")
+            bmp_dl = dl_bmp.value
+            assert bmp_dl.suggested_filename.endswith("_kh930_mirror.bmp"), f"Unexpected BMP filename: {bmp_dl.suggested_filename}"
+            bmp_bytes = Path(bmp_dl.path()).read_bytes()
+            im_bmp = Image.open(io.BytesIO(bmp_bytes))
+            assert im_bmp.format == "BMP" and im_bmp.mode == "1", f"Expected 1-bit BMP, got format={im_bmp.format} mode={im_bmp.mode}"
+            print(f"[PASS] True 1-bit BMP export verified with PIL ({im_bmp.size[0]}x{im_bmp.size[1]}, mode={im_bmp.mode}, {bmp_dl.suggested_filename})")
+
+            with page.expect_download() as dl_svg:
+                page.click("#btn-download-svg")
+            svg_text = Path(dl_svg.value.path()).read_text(encoding="utf-8")
+            assert svg_text.startswith("<svg") and "</svg>" in svg_text
+            print(f"[PASS] Numbered Chart SVG export ({dl_svg.value.suggested_filename})")
+
+            page.click(".seg-btn[data-png-style='grid']")
+            page.wait_for_timeout(100)
+            with page.expect_download() as dl_grid:
+                page.click("#btn-download-png")
+            im_grid = Image.open(dl_grid.value.path())
+            assert im_grid.width > im_bmp.width * 8, f"Visual Grid PNG should be upscaled numbered grid, got {im_grid.size}"
+            print(f"[PASS] Visual Grid PNG export ({im_grid.size[0]}x{im_grid.size[1]})")
+
+            # 6. EN / PL toggle
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)
             assert "Pobierz" in page.inner_text("#btn-download-png")
@@ -71,9 +113,10 @@ def run_suite() -> int:
             assert "Download" in page.inner_text("#btn-download-png")
             print("[PASS] EN / PL language toggle")
 
-            # 5. Embedded mode (?embed=1) + Open in Chart Generator handoff
+            # 7. Embedded mode (?embed=1) + Open in Chart Generator handoff
             page.goto(f"http://127.0.0.1:{port}/index.html?embed=1", wait_until="networkidle")
             assert page.is_visible("#btn-send-to-chartgen"), "Handoff button should show in embed mode"
+            assert page.is_visible("#btn-help"), "Footer Help button should stay visible in embed mode"
             page.evaluate("""() => {
                 window.__lastHandoff = null;
                 window.addEventListener('message', (e) => {
@@ -84,7 +127,7 @@ def run_suite() -> int:
             page.wait_for_timeout(150)
             handoff = page.evaluate("() => window.__lastHandoff")
             assert handoff and handoff.get("dataUrl", "").startswith("data:image/png") and handoff.get("cols", 0) > 10
-            print(f"[PASS] Embedded mode & Chart Generator handoff ({handoff['cols']}x{handoff['rows']})")
+            print(f"[PASS] Embedded mode, footer Help & Chart Generator handoff ({handoff['cols']}x{handoff['rows']})")
 
             if page_errors:
                 failures.append(f"Page errors: {page_errors}")

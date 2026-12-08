@@ -742,3 +742,297 @@ html[data-theme="light"] .float-warning-pill.safe {
     min-height: 360px;
   }
 }
+
+/* ==========================================================================
+   Unified Export Options Drawer, Inline Tooltips & 2-Tab Help Modal
+   ========================================================================== */
+.export-options-details {
+  border: 1px solid var(--sl-border-subtle);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-bg-inset);
+}
+
+.export-options-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sl-text-muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.export-options-summary::-webkit-details-marker {
+  display: none;
+}
+
+.export-options-summary:hover {
+  color: var(--sl-text);
+}
+
+.export-options-details[open] > .export-options-summary .summary-chevron {
+  transform: rotate(180deg);
+}
+
+.export-options-body {
+  padding: 0.55rem 0.65rem 0.65rem;
+  border-top: 1px solid var(--sl-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.export-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.seg-switch-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.export-utility-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.footer-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.footer-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  color: var(--sl-text-muted);
+  font-family: var(--sl-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+  transition: color var(--sl-transition);
+}
+
+.footer-help-btn:hover {
+  color: var(--sl-accent);
+}
+
+/* Inline Field Tooltip Badge */
+.label-with-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sl-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--sl-border-strong);
+  background: var(--sl-surface);
+  color: var(--sl-text-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: help;
+  flex-shrink: 0;
+}
+
+.sl-tip:hover,
+.sl-tip:focus {
+  border-color: var(--sl-accent);
+  color: var(--sl-accent);
+  outline: none;
+}
+
+.sl-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-accent-border);
+  color: var(--sl-text);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  box-shadow: var(--sl-shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 400;
+}
+
+.sl-tip:hover::after,
+.sl-tip:focus::after {
+  opacity: 1;
+}
+
+/* 2-Tab Help Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 12, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 580px;
+  max-height: 85vh;
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-md);
+  box-shadow: var(--sl-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--sl-border-subtle);
+}
+
+.modal-header-row h2 {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--sl-accent);
+}
+
+.help-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.55rem 1.1rem 0;
+  border-bottom: 1px solid var(--sl-border-subtle);
+  background: var(--sl-bg-inset);
+}
+
+.help-tab-btn {
+  padding: 0.42rem 0.8rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--sl-text-muted);
+  font-family: var(--sl-font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--sl-transition);
+}
+
+.help-tab-btn:hover {
+  color: var(--sl-text);
+}
+
+.help-tab-btn.active {
+  color: var(--sl-accent);
+  border-bottom-color: var(--sl-accent);
+}
+
+.modal-body {
+  padding: 1rem 1.1rem 1.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.help-step {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.help-num {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-accent-soft);
+  border: 1px solid var(--sl-accent-border);
+  color: var(--sl-accent);
+  font-family: var(--sl-font-display);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.help-text h3,
+.help-section h3 {
+  font-size: 1.2rem;
+  color: var(--sl-text);
+  margin-bottom: 0.25rem;
+}
+
+.help-text p,
+.help-list li {
+  font-size: 0.77rem;
+  color: var(--sl-text-muted);
+  line-height: 1.55;
+}
+
+.help-text code,
+.help-list code,
+.shortcut-table kbd {
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+  background: var(--sl-bg-inset);
+  border: 1px solid var(--sl-border);
+  color: var(--sl-text);
+  font-family: var(--sl-font-ui);
+  font-size: 0.71rem;
+}
+
+.help-list {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.shortcut-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.shortcut-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--sl-border-subtle);
+  color: var(--sl-text-muted);
+}
+
+.shortcut-table td:first-child {
+  width: 115px;
+  white-space: nowrap;
+}
+
