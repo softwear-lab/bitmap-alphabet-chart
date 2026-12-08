@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitmap Alphabet Chart | Softwear Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Early Theme & Embed Detection -->
+  <script>
+    (function () {
+      let theme = 'dark';
+      try {
+        theme = localStorage.getItem('theme') || sessionStorage.getItem('theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('embed') === '1' || window.self !== window.top) {
+          document.documentElement.setAttribute('data-embed', 'true');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-embed', 'true');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="tokens.css?v=1">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Standalone Compact Header (hidden in hub embed mode) -->
+    <header class="app-header">
+      <div class="logo-container">
+        <span class="logo-mark" aria-hidden="true">
+          <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </span>
+        <h1>bitmap-alphabet-chart</h1>
+        <div class="header-right-controls">
+          <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language" title="Switch language (EN / PL)">EN</button>
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- Left Focused Sidebar -->
+      <aside class="sidebar-panel">
+        <div class="sidebar-scroll">
+
+          <!-- Group 1: Text Input -->
+          <section class="sidebar-group">
+            <div class="group-header-row">
+              <div class="group-heading" data-i18n="textHeading">Text to Knit</div>
+              <span class="char-status hidden" id="missing-char-warn"></span>
+            </div>
+            <textarea id="text-input" class="text-input-area" rows="3" spellcheck="false" placeholder="Type words or lines...">Softwear
+Lab</textarea>
+            <div class="quick-chars-row" id="quick-chars-row" aria-label="Polish diacritics quick insert">
+              <button type="button" class="char-chip" data-ch="ą">ą</button>
+              <button type="button" class="char-chip" data-ch="ć">ć</button>
+              <button type="button" class="char-chip" data-ch="ę">ę</button>
+              <button type="button" class="char-chip" data-ch="ł">ł</button>
+              <button type="button" class="char-chip" data-ch="ń">ń</button>
+              <button type="button" class="char-chip" data-ch="ó">ó</button>
+              <button type="button" class="char-chip" data-ch="ś">ś</button>
+              <button type="button" class="char-chip" data-ch="ź">ź</button>
+              <button type="button" class="char-chip" data-ch="ż">ż</button>
+            </div>
+          </section>
+
+          <!-- Group 2: Font Preset & Alignment -->
+          <section class="sidebar-group">
+            <div class="group-heading" data-i18n="fontHeading">Bitmap Font</div>
+            <div class="font-pill-grid" id="font-selector" role="radiogroup" aria-label="Bitmap Font">
+              <button type="button" class="font-card active" data-font="script-italic-11" aria-pressed="true">
+                <span class="font-card-name">Script Italic 11</span>
+                <span class="font-card-meta">a–z · A–Z · 0–9 · PL</span>
+              </button>
+              <button type="button" class="font-card" data-font="crossbar-lower-11" aria-pressed="false">
+                <span class="font-card-name">Crossbar Lower 11</span>
+                <span class="font-card-meta">a–z · PL</span>
+              </button>
+            </div>
+
+            <div class="align-row">
+              <span class="field-label" data-i18n="alignLabel">Alignment</span>
+              <div class="seg-switch" id="align-switch" role="radiogroup" aria-label="Text alignment">
+                <button type="button" class="seg-btn" data-align="left" data-i18n="alignLeft">Left</button>
+                <button type="button" class="seg-btn active" data-align="center" data-i18n="alignCenter">Center</button>
+                <button type="button" class="seg-btn" data-align="right" data-i18n="alignRight">Right</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Group 3: Collapsed Fine-Tune Drawer -->
+          <details class="fine-tune-details" id="fine-tune-details">
+            <summary class="fine-tune-summary">
+              <span data-i18n="fineTune">Spacing &amp; Fine-Tune</span>
+              <svg class="sl-icon sl-icon-sm summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="fine-tune-body">
+              <div class="two-col-inputs">
+                <label class="num-field">
+                  <span data-i18n="letterGap">Letter Gap</span>
+                  <input type="number" id="input-gap" value="1" min="0" max="8">
+                </label>
+                <label class="num-field">
+                  <span data-i18n="wordSpace">Word Space</span>
+                  <input type="number" id="input-space" value="4" min="1" max="20">
+                </label>
+              </div>
+              <div class="two-col-inputs">
+                <label class="num-field">
+                  <span data-i18n="lineGap">Line Gap</span>
+                  <input type="number" id="input-line-gap" value="3" min="1" max="16">
+                </label>
+                <label class="num-field">
+                  <span data-i18n="maxFloat">Max Float (sts)</span>
+                  <input type="number" id="input-max-float" value="5" min="2" max="20">
+                </label>
+              </div>
+              <div class="two-col-inputs">
+                <label class="num-field">
+                  <span data-i18n="padX">Pad X (sts)</span>
+                  <input type="number" id="input-pad-x" value="2" min="0" max="40">
+                </label>
+                <label class="num-field">
+                  <span data-i18n="padY">Pad Y (rows)</span>
+                  <input type="number" id="input-pad-y" value="2" min="0" max="40">
+                </label>
+              </div>
+              <label class="num-field">
+                <span data-i18n="canvasWidth">Fixed Width (0 = auto, e.g. 24 or 60)</span>
+                <input type="number" id="input-canvas-width" value="0" min="0" max="200">
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-auto-kern" checked>
+                <span data-i18n="autoKern">Smart Auto-Kerning (no touching diagonals)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-invert">
+                <span data-i18n="invertPolarity">Invert Polarity (White text on Black)</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Group 4: Collapsed Glyph Picker -->
+          <details class="fine-tune-details" id="glyph-map-details">
+            <summary class="fine-tune-summary">
+              <span data-i18n="glyphMap">Available Glyphs</span>
+              <span class="glyph-count-badge" id="glyph-count-badge">80</span>
+              <svg class="sl-icon sl-icon-sm summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="glyph-grid" id="glyph-grid"></div>
+          </details>
+
+        </div>
+
+        <!-- Sticky Export Footer -->
+        <footer class="sidebar-sticky-footer">
+          <div class="export-stack">
+            <button type="button" class="btn btn-primary btn-full" id="btn-download-png">
+              <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="downloadPng">Download 1-bit PNG</span>
+            </button>
+            <div class="export-secondary-row">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-download-mirror" title="Horizontally mirrored 1-bit PNG for Brother KH-930">
+                <span data-i18n="downloadMirror">KH-930 Mirror PNG</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-download-svg" title="Scalable numbered stitch chart SVG">
+                <span data-i18n="downloadSvg">Chart SVG</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-handoff" id="btn-send-to-chartgen" title="Open this bit-exact chart directly in Knitting Chart Generator">
+              <span data-i18n="openInChartGen">Open in Chart Generator</span>
+              <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+          <div class="sidebar-footer-meta">
+            <span class="export-dim-note" id="export-dim-note">0 × 0 sts</span>
+            <span class="kh930-pill ok" id="kh930-pill">KH-930 OK</span>
+          </div>
+        </footer>
+      </aside>
+
+      <!-- Main Preview Workspace -->
+      <section class="workspace-area">
+        <div class="workspace-toolbar">
+          <div class="view-switcher" role="tablist" aria-label="Preview mode">
+            <button type="button" class="view-btn active" data-view="grid" role="tab" aria-selected="true" data-i18n="viewBrotherGrid">Brother Grid</button>
+            <button type="button" class="view-btn" data-view="knit" role="tab" aria-selected="false" data-i18n="viewKnitGauge">Knit Gauge (4:3)</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="float-warning-pill hidden" id="float-warning-pill"></span>
+            <label class="toolbar-toggle">
+              <input type="checkbox" id="chk-show-floats">
+              <span data-i18n="showFloats">Floats</span>
+            </label>
+            <label class="toolbar-toggle">
+              <input type="checkbox" id="chk-preview-mirror">
+              <span data-i18n="mirrorPreview">KH-930 Mirror</span>
+            </label>
+            <div class="zoom-controls">
+              <button type="button" class="zoom-btn" id="btn-zoom-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="zoom-val" id="zoom-val" title="Reset zoom">100%</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <canvas id="chart-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="sl-toast" id="toast" data-type="success" role="status" aria-live="polite">
+    <span class="toast-message"></span>
+  </div>
+
+  <script src="fonts-data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
