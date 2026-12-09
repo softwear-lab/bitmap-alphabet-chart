@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="app-container">
@@ -83,7 +83,13 @@ Lab</textarea>
 
           <!-- Group 2: Font Preset & Alignment -->
           <section class="sidebar-group">
-            <div class="group-heading" data-i18n="fontHeading">Bitmap Font</div>
+            <div class="group-heading-row">
+              <div class="group-heading" data-i18n="fontHeading">Bitmap Font</div>
+              <button type="button" class="font-info-btn" id="btn-font-info" title="Font source &amp; license info" aria-label="Font source &amp; license info">
+                <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span data-i18n="fontInfoBtn">Source</span>
+              </button>
+            </div>
             <div class="font-pill-grid" id="font-selector" role="radiogroup" aria-label="Bitmap Font">
               <button type="button" class="font-card active" data-font="script-italic-11" aria-pressed="true">
                 <span class="font-card-name">Script Italic 11</span>
@@ -370,12 +376,45 @@ Lab</textarea>
     </div>
   </div>
 
+  <!-- Font Source & License Modal -->
+  <div id="font-info-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="font-info-modal-title">
+    <div class="modal-content modal-compact">
+      <div class="modal-header-row">
+        <h2 id="font-info-modal-title" data-i18n="fontInfoTitle">Font Source &amp; License</h2>
+        <button id="btn-close-font-info" class="modal-close" type="button" aria-label="Close font info">
+          <svg class="sl-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="font-info-header-meta">
+          <strong id="font-info-name"></strong>
+          <span class="font-info-badge" id="font-info-id"></span>
+        </div>
+        <p class="font-info-desc" id="font-info-desc"></p>
+        <dl class="font-info-dl">
+          <div class="font-info-row">
+            <dt data-i18n="fontInfoGlyphsLabel">Characters &amp; Metrics</dt>
+            <dd id="font-info-glyphs"></dd>
+          </div>
+          <div class="font-info-row">
+            <dt data-i18n="fontInfoSourceLabel">Chart Source</dt>
+            <dd id="font-info-source"></dd>
+          </div>
+          <div class="font-info-row">
+            <dt data-i18n="fontInfoLicenseLabel">License</dt>
+            <dd id="font-info-license"></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="sl-toast" id="toast" data-type="success" role="status" aria-live="polite">
     <span class="toast-message"></span>
   </div>
 
-  <script src="fonts-data.js?v=4"></script>
-  <script src="app.js?v=2"></script>
+  <script src="fonts-data.js?v=5"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
       helpS1Title: 'Type Text & Polish Diacritics',
       helpS1Body: 'Enter single or multi-line words in <strong>Text to Knit</strong>. Click the quick-insert chips (<code>ą ć ę ł ń ó ś ź ż</code>) or expand <strong>Available Glyphs</strong> to insert any supported character.',
       helpS2Title: 'Pick Font & Spacing',
-      helpS2Body: 'Switch between <strong>Script Italic 11</strong> (full upper/lowercase + digits + PL) and <strong>Crossbar Lower 11</strong> (decorative lowercase + PL). Open <strong>Spacing &amp; Fine-Tune</strong> to adjust kerning, padding, or lock a fixed KH-930 / 24-stitch punchcard width.',
+      helpS2Body: 'Switch between 7 built-in bit-exact fonts (including 5 vintage 1914 <em>Priscilla</em> cross-stitch alphabets — click the <strong>Source</strong> info icon next to <strong>Bitmap Font</strong> for attribution &amp; license). Open <strong>Spacing &amp; Fine-Tune</strong> to adjust kerning, padding, or fixed KH-930 / 24-stitch width.',
       helpS3Title: 'Check Floats & Knit Proportions',
       helpS3Body: 'Toggle <strong>Knit Gauge (4:3)</strong> to preview real stockinette proportions and enable <strong>Floats</strong> to spot long Fair Isle carries (&gt;5 stitches).',
       helpS4Title: 'Export for Brother KH-930 or Chart Generator',
@@ -78,7 +78,15 @@
       tipMachine3: '<strong>200-needle limit:</strong> Watch the <code>KH-930 OK</code> badge in the footer; wrap long phrases onto 2 lines if width exceeds 200 stitches.',
       helpFaqHeading: 'Troubleshooting',
       faq1: '<strong>Skipped characters warning:</strong> <code>Crossbar Lower 11</code> has lowercase letters &amp; Polish diacritics only — switch to <code>Script Italic 11</code> for digits or uppercase letters.',
-      faq2: '<strong>Long Fair Isle floats between words:</strong> Reduce <strong>Word Space</strong> or knit lettering in Double-Bed Jacquard (KR-850) / Birdseye backing.'
+      faq2: '<strong>Long Fair Isle floats between words:</strong> Reduce <strong>Word Space</strong> or knit lettering in Double-Bed Jacquard (KR-850) / Birdseye backing.',
+      fontInfoBtn: 'Source',
+      fontInfoTitle: 'Font Source & License',
+      fontInfoSourceLabel: 'Chart Source',
+      fontInfoLicenseLabel: 'License',
+      fontInfoGlyphsLabel: 'Characters & Metrics',
+      fontInfoDefaultSource: 'Digitized 1-bit needlework alphabet specimen included with Softwear Lab.',
+      fontInfoDefaultLicense: 'Digitized bitmap font data & Polish diacritic composites: CC0 1.0 Universal (Public Domain Dedication).',
+      fontInfoPriscillaLicensePrefix: 'Original 1914 printed cross-stitch charts: Public Domain (pre-1929 US publication). Digitized 1-bit font data & Polish diacritics: '
     },
     pl: {
       textHeading: 'Tekst do Dziania',
@@ -133,7 +141,7 @@
       helpS1Title: 'Wpisz Tekst i Polskie Znaki',
       helpS1Body: 'Wpisz jedno- lub wieloliniowy napis w polu <strong>Tekst do Dziania</strong>. Kliknij przyciski (<code>ą ć ę ł ń ó ś ź ż</code>) lub rozwiń <strong>Dostępne Znaki</strong>, aby wstawić dowolną literę.',
       helpS2Title: 'Wybierz Font i Odstępy',
-      helpS2Body: 'Przełączaj między <strong>Script Italic 11</strong> (wielkie/małe litery + cyfry + PL) a <strong>Crossbar Lower 11</strong> (ozdobne małe litery + PL). W <strong>Odstępy i Dostrajanie</strong> ustawisz kerning, marginesy lub stałą szerokość 24/60–200 oczek.',
+      helpS2Body: 'Przełączaj między 7 wbudowanymi fontami (w tym 5 historycznymi alfabetami haftu krzyżykowego <em>Priscilla</em> z 1914 r. — kliknij ikonę <strong>Źródło</strong> obok nagłówka <strong>Font Pikselowy</strong>, aby zobaczyć źródło i licencję).',
       helpS3Title: 'Sprawdź Przeciągi i Proporcje Dzianiny',
       helpS3Body: 'Przełącz na <strong>Podgląd Dzianiny (4:3)</strong>, aby zobaczyć rzeczywiste proporcje oczek, oraz włącz <strong>Przeciągi</strong>, aby wyłapać nitki dłuższe niż 5 oczek.',
       helpS4Title: 'Eksport dla Brother KH-930 lub Generatora',
@@ -149,7 +157,15 @@
       tipMachine3: '<strong>Limit 200 igieł:</strong> Kontroluj etykietę <code>KH-930 OK</code> w stopce; podziel długi napis na 2 linie, jeśli przekracza 200 oczek.',
       helpFaqHeading: 'Rozwiązywanie Problemów',
       faq1: '<strong>Ostrzeżenie o pominiętych znakach:</strong> <code>Crossbar Lower 11</code> zawiera tylko małe litery i polskie znaki — użyj <code>Script Italic 11</code> dla cyfr i wielkich liter.',
-      faq2: '<strong>Długie przeciągi między wyrazami:</strong> Zmniejsz <strong>Spację</strong> lub dziergaj napis jako żakard dwułożowy (KR-850).'
+      faq2: '<strong>Długie przeciągi między wyrazami:</strong> Zmniejsz <strong>Spację</strong> lub dziergaj napis jako żakard dwułożowy (KR-850).',
+      fontInfoBtn: 'Źródło',
+      fontInfoTitle: 'Źródło i Licencja Fontu',
+      fontInfoSourceLabel: 'Źródło schematu',
+      fontInfoLicenseLabel: 'Licencja',
+      fontInfoGlyphsLabel: 'Znaki i wymiary',
+      fontInfoDefaultSource: 'Zdigitalizowana 1-bitowa tablica alfabetu dołączona do Softwear Lab.',
+      fontInfoDefaultLicense: 'Zdigitalizowane dane bitmapowe i polskie znaki diakrytyczne: CC0 1.0 Universal (domena publiczna).',
+      fontInfoPriscillaLicensePrefix: 'Oryginalne drukowane schematy z 1914 r.: Domena publiczna (publikacja sprzed 1929 r. w USA). Zdigitalizowane bitmapy i polskie znaki: '
     }
   };
 
@@ -842,8 +858,88 @@
     return { openModal, closeModal, toggleModal, isOpen: () => !modal.classList.contains('hidden') };
   }
 
+  // --- Font Source & License Info Modal ---
+  function setupFontInfoModal() {
+    const modal = document.getElementById('font-info-modal');
+    const btn = document.getElementById('btn-font-info');
+    if (!modal || !btn) return null;
+
+    const renderContent = () => {
+      const font = getActiveFont();
+      if (!font) return;
+      const meta = font.meta || {};
+      const activeCard = document.querySelector(`#font-selector .font-card[data-font="${activeFontKey}"]`);
+      const displayName = activeCard ? activeCard.querySelector('.font-card-name').textContent.trim() : font.name;
+      const glyphMeta = activeCard ? activeCard.querySelector('.font-card-meta').textContent.trim() : '';
+
+      const nameEl = document.getElementById('font-info-name');
+      const idEl = document.getElementById('font-info-id');
+      const descEl = document.getElementById('font-info-desc');
+      const glyphsEl = document.getElementById('font-info-glyphs');
+      const sourceEl = document.getElementById('font-info-source');
+      const licenseEl = document.getElementById('font-info-license');
+
+      if (nameEl) nameEl.textContent = displayName;
+      if (idEl) idEl.textContent = font.name;
+      if (descEl) descEl.textContent = meta.description || '';
+      if (glyphsEl) {
+        const count = Object.keys(font.glyphs || {}).length;
+        glyphsEl.textContent = glyphMeta ? `${count} glyphs (${glyphMeta})` : `${count} glyphs`;
+      }
+
+      if (sourceEl) {
+        sourceEl.innerHTML = '';
+        if (meta.source_url) {
+          const pub = document.createElement('div');
+          pub.textContent = meta.source_publication || 'Priscilla Juniors\' Cross Stitch Book (1914)';
+          const link = document.createElement('a');
+          link.href = meta.source_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'font-info-link';
+          link.textContent = meta.source_url;
+          sourceEl.appendChild(pub);
+          sourceEl.appendChild(link);
+        } else {
+          sourceEl.textContent = t('fontInfoDefaultSource');
+        }
+      }
+
+      if (licenseEl) {
+        licenseEl.innerHTML = '';
+        if (meta.source_url) {
+          licenseEl.appendChild(document.createTextNode(t('fontInfoPriscillaLicensePrefix')));
+          const ccLink = document.createElement('a');
+          ccLink.href = 'https://creativecommons.org/publicdomain/zero/1.0/';
+          ccLink.target = '_blank';
+          ccLink.rel = 'noopener noreferrer';
+          ccLink.className = 'font-info-link';
+          ccLink.textContent = 'CC0 1.0 Universal';
+          licenseEl.appendChild(ccLink);
+          licenseEl.appendChild(document.createTextNode('.'));
+        } else {
+          licenseEl.textContent = t('fontInfoDefaultLicense');
+        }
+      }
+    };
+
+    const openModal = () => {
+      renderContent();
+      modal.classList.remove('hidden');
+    };
+    const closeModal = () => modal.classList.add('hidden');
+
+    btn.addEventListener('click', openModal);
+    const closeBtn = document.getElementById('btn-close-font-info');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    return { openModal, closeModal, renderContent, isOpen: () => !modal.classList.contains('hidden') };
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const helpCtrl = setupHelpModal();
+    const fontInfoCtrl = setupFontInfoModal();
     applyTheme(currentTheme);
     let savedLang = 'en';
     try {
@@ -935,9 +1031,15 @@
 
     // Global keyboard shortcuts (?, Esc, +, -, 0)
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && helpCtrl && helpCtrl.isOpen()) {
-        helpCtrl.closeModal();
-        return;
+      if (e.key === 'Escape') {
+        if (fontInfoCtrl && fontInfoCtrl.isOpen()) {
+          fontInfoCtrl.closeModal();
+          return;
+        }
+        if (helpCtrl && helpCtrl.isOpen()) {
+          helpCtrl.closeModal();
+          return;
+        }
       }
       const tag = document.activeElement ? document.activeElement.tagName : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

@@ -219,6 +219,106 @@ html[data-embed="true"] .app-header {
 }
 
 /* Font Selector */
+.group-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.font-info-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sl-radius-sm);
+  padding: 0.12rem 0.35rem;
+  color: var(--sl-text-muted);
+  font-family: var(--sl-font-ui);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: var(--sl-transition);
+}
+
+.font-info-btn:hover {
+  color: var(--sl-accent);
+  border-color: var(--sl-accent-border);
+  background: var(--sl-accent-soft);
+}
+
+.modal-content.modal-compact {
+  max-width: 480px;
+}
+
+.font-info-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.font-info-badge {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-accent-soft);
+  border: 1px solid var(--sl-accent-border);
+  color: var(--sl-accent);
+}
+
+.font-info-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--sl-text-muted);
+}
+
+.font-info-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.font-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-bg-inset);
+  border: 1px solid var(--sl-border-subtle);
+}
+
+.font-info-row dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sl-text-dim);
+}
+
+.font-info-row dd {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--sl-text);
+}
+
+.font-info-link {
+  color: var(--sl-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.font-info-link:hover {
+  opacity: 0.85;
+}
+
 .font-pill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

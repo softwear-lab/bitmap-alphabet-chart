@@ -62,6 +62,20 @@ def run_suite() -> int:
                 page.wait_for_timeout(100)
                 assert page.inner_text("#glyph-count-badge").strip() == expected_cnt, f"Unexpected glyph count for {fk}"
                 assert page.locator("#missing-char-warn").evaluate("el => el.classList.contains('hidden')"), f"Polish diacritics should resolve cleanly in {fk}"
+
+            # 2b. Font Source & License info modal (on active Priscilla font)
+            page.click("#btn-font-info")
+            page.wait_for_timeout(100)
+            assert page.is_visible("#font-info-modal"), "Font Source & License modal did not open"
+            src_html = page.inner_html("#font-info-source")
+            lic_text = page.inner_text("#font-info-license")
+            assert "https://archive.org/details/PriscillaJuniorsCrossStitchBook" in src_html, f"Missing Archive.org source link: {src_html}"
+            assert "Public Domain" in lic_text and "CC0 1.0" in lic_text, f"Missing license details: {lic_text}"
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            assert not page.is_visible("#font-info-modal"), "Esc did not close Font Source modal"
+            print("[PASS] Font Source & License info modal verified (Archive.org + Public Domain / CC0 1.0)")
+
             page.click(".font-card[data-font='crossbar-lower-11']")
             page.wait_for_timeout(100)
             print("[PASS] Polish diacritics & all 7 font presets verified (incl. 5 Priscilla fonts)")
