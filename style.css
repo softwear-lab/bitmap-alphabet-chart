@@ -222,15 +222,15 @@ html[data-embed="true"] .app-header {
 .font-pill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .font-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.15rem;
-  padding: 0.5rem 0.55rem;
+  gap: 0.1rem;
+  padding: 0.4rem 0.5rem;
   background: var(--sl-bg-inset);
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-sm);
@@ -239,6 +239,10 @@ html[data-embed="true"] .app-header {
   text-align: left;
   cursor: pointer;
   transition: var(--sl-transition);
+}
+
+.font-card.font-card-wide {
+  grid-column: span 2;
 }
 
 .font-card:hover {
@@ -253,7 +257,7 @@ html[data-embed="true"] .app-header {
 }
 
 .font-card-name {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: inherit;
 }
@@ -263,7 +267,7 @@ html[data-embed="true"] .app-header {
 }
 
 .font-card-meta {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   color: var(--sl-text-dim);
 }
 

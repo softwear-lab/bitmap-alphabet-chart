@@ -49,9 +49,22 @@ def run_suite() -> int:
             page.wait_for_timeout(150)
             assert page.locator("#missing-char-warn").evaluate("el => el.classList.contains('hidden')"), "Polish diacritics should all resolve cleanly"
             page.click(".font-card[data-font='crossbar-lower-11']")
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(120)
             assert page.inner_text("#glyph-count-badge").strip() == "35"
-            print("[PASS] Polish diacritics & font preset switch (script-italic-11 -> crossbar-lower-11)")
+            for fk, expected_cnt in [
+                ("priscilla-script-lower-7", "36"),
+                ("priscilla-block-lower-7", "36"),
+                ("priscilla-simple-caps-7", "36"),
+                ("priscilla-block-caps-8", "36"),
+                ("priscilla-eleven-mesh-11", "35"),
+            ]:
+                page.click(f".font-card[data-font='{fk}']")
+                page.wait_for_timeout(100)
+                assert page.inner_text("#glyph-count-badge").strip() == expected_cnt, f"Unexpected glyph count for {fk}"
+                assert page.locator("#missing-char-warn").evaluate("el => el.classList.contains('hidden')"), f"Polish diacritics should resolve cleanly in {fk}"
+            page.click(".font-card[data-font='crossbar-lower-11']")
+            page.wait_for_timeout(100)
+            print("[PASS] Polish diacritics & all 7 font presets verified (incl. 5 Priscilla fonts)")
 
             # 3. View switch (Knit Gauge 4:3) + Floats overlay + KH-930 mirror preview
             page.click(".view-btn[data-view='knit']")
