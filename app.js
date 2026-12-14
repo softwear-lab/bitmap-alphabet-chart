@@ -889,17 +889,21 @@
 
       if (sourceEl) {
         sourceEl.innerHTML = '';
-        if (meta.source_url) {
-          const pub = document.createElement('div');
-          pub.textContent = meta.source_publication || 'Priscilla Juniors\' Cross Stitch Book (1914)';
-          const link = document.createElement('a');
-          link.href = meta.source_url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.className = 'font-info-link';
-          link.textContent = meta.source_url;
-          sourceEl.appendChild(pub);
-          sourceEl.appendChild(link);
+        if (meta.source_publication || meta.source_url) {
+          if (meta.source_publication) {
+            const pub = document.createElement('div');
+            pub.textContent = meta.source_publication;
+            sourceEl.appendChild(pub);
+          }
+          if (meta.source_url) {
+            const link = document.createElement('a');
+            link.href = meta.source_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'font-info-link';
+            link.textContent = meta.source_url;
+            sourceEl.appendChild(link);
+          }
         } else {
           sourceEl.textContent = t('fontInfoDefaultSource');
         }
@@ -907,7 +911,7 @@
 
       if (licenseEl) {
         licenseEl.innerHTML = '';
-        if (meta.source_url) {
+        if (font.name && font.name.startsWith('priscilla-')) {
           licenseEl.appendChild(document.createTextNode(t('fontInfoPriscillaLicensePrefix')));
           const ccLink = document.createElement('a');
           ccLink.href = 'https://creativecommons.org/publicdomain/zero/1.0/';
@@ -917,6 +921,17 @@
           ccLink.textContent = 'CC0 1.0 Universal';
           licenseEl.appendChild(ccLink);
           licenseEl.appendChild(document.createTextNode('.'));
+        } else if (meta.license) {
+          licenseEl.appendChild(document.createTextNode(meta.license + ' '));
+          if (/CC0/i.test(meta.license)) {
+            const ccLink = document.createElement('a');
+            ccLink.href = 'https://creativecommons.org/publicdomain/zero/1.0/';
+            ccLink.target = '_blank';
+            ccLink.rel = 'noopener noreferrer';
+            ccLink.className = 'font-info-link';
+            ccLink.textContent = '(CC0 1.0 Universal)';
+            licenseEl.appendChild(ccLink);
+          }
         } else {
           licenseEl.textContent = t('fontInfoDefaultLicense');
         }
