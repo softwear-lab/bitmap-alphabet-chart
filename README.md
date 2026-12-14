@@ -3,7 +3,7 @@
 Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 / KR-850), Fair Isle colorwork, and cross-stitch — part of the [Softwear Lab](https://softwear-lab.github.io/) studio.
 
 ## Features
-- **12 bit-exact built-in bitmap fonts**: `script-italic-11`, `crossbar-lower-11`, 5 vintage alphabets from *Priscilla Juniors' Cross Stitch Book*, 2 from *Patterns for Cross Stitch* (Jenny Brooks Co., 1910), 1 from *L'ABC de la Couture* (DMC), and 2 ornate script/baroque alphabets from Th. de Dillmont's *Alphabete für die Stickerin*.
+- **13 bit-exact built-in bitmap fonts**: `script-italic-11`, `crossbar-lower-11`, 5 vintage alphabets from *Priscilla Juniors' Cross Stitch Book*, 2 from *Patterns for Cross Stitch* (Jenny Brooks Co., 1910), 1 from *L'ABC de la Couture* (DMC), and 3 ornate script/baroque/rococo alphabets from Th. de Dillmont's *Alphabete für die Stickerin*.
 - **Deterministic typesetting**: Smart auto-kerning (prevents touching diagonals), letter/word/line spacing, alignment, padding, and fixed KH-930 canvas widths.
 - **Brother Grid & Knit Gauge (4:3) views**: Bottom-up knit row numbering, 5/10 major gridlines, Fair Isle float `> N` warning overlay, and live KH-930 horizontal mirror preview.
 - **Exports**: 1-to-1 1-bit PNG, upscaled numbered Visual Grid PNG, true 1-bit Windows BMP (`img2track` / `AYAB`), KH-930 horizontal mirror toggle, numbered vector Chart SVG, clipboard PNG copy, and 1-click handoff to Knitting Chart Generator inside the Softwear Lab Hub.
@@ -25,6 +25,7 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 | `dmc-couture-caps-7` | **DMC Couture 7** | `A–Z`, `0–9` | 9 (`Ą–Ż`) | 7 cap · 7 digit |
 | `dillmont-script-caps-26` | **Dillmont Script 26** | `A–Z`, `&` | — | 26 cap |
 | `dillmont-baroque-caps-28` | **Dillmont Baroque 28** | `A–Z` | — | 28 cap · 3 desc |
+| `dillmont-rococo-caps-35` | **Dillmont Rococo 35** | `A–Z` | — | 35 cap |
 
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
@@ -82,11 +83,16 @@ Digitized from [*Alphabete für die Stickerin*](https://archive.org/details/alph
 
 ![Dillmont Baroque 28 specimen](previews/dillmont-baroque-caps-28.png)
 
+### Dillmont Rococo 35 (`dillmont-rococo-caps-35`)
+Digitized from [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafeln 6–8`, pp. 10–12; Smithsonian Libraries copy) — ornate 35-row Rococo leaf-medallion capitals (`A–Z`, with `J` aliased to `I` and a matching composite `Y`):
+
+![Dillmont Rococo 35 specimen](previews/dillmont-rococo-caps-35.png)
+
 ## Font Sources & License
 - **Priscilla font presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
 - **Brooks font presets (`brooks-numerals-6`, `brooks-floral-caps-10`)**: Cross-stitch charts sourced from Plates 1 and 4 (`COPYRIGHT 1910`) of *Patterns for Cross Stitch, 1913* (Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy).
 - **DMC Couture 7 (`dmc-couture-caps-7`)**: Cross-stitch alphabet & numerals sourced from page 15 of [*L'ABC de la Couture*](https://archive.org/details/abc-de-la-couture) (*Bibliothèque D·M·C*, Éditions Th. de Dillmont, Mulhouse, France; printing `1034`). Public Domain in France/EU (expired 2005).
-- **Dillmont font presets (`dillmont-script-caps-26`, `dillmont-baroque-caps-28`)**: Cross-stitch calligraphic script and baroque capitals sourced from `Tafeln 2–5` (pp. 6–9) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
+- **Dillmont font presets (`dillmont-script-caps-26`, `dillmont-baroque-caps-28`, `dillmont-rococo-caps-35`)**: Cross-stitch calligraphic script, baroque, and rococo capitals sourced from `Tafeln 2–8` (pp. 6–12) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
 - **License**: Original 1900–1914 charts are in the **Public Domain** (pre-1931 / Smithsonian CC0 1.0); *L'ABC de la Couture* is in the **Public Domain in France/EU**. All digitized 1-bit bitmap font data, specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Local Testing
