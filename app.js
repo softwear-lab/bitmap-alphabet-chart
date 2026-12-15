@@ -8,6 +8,14 @@
 
   const KH930_MAX_NEEDLES = 200;
 
+  const PRISCILLA_JUNIORS_1914_PRESETS = new Set([
+    'priscilla-script-lower-7',
+    'priscilla-block-lower-7',
+    'priscilla-simple-caps-7',
+    'priscilla-block-caps-8',
+    'priscilla-eleven-mesh-11',
+  ]);
+
   const I18N = {
     en: {
       textHeading: 'Text to Knit',
@@ -911,7 +919,8 @@
 
       if (licenseEl) {
         licenseEl.innerHTML = '';
-        if (font.name && font.name.startsWith('priscilla-')) {
+        const fontId = font.name || activeFontKey;
+        if (PRISCILLA_JUNIORS_1914_PRESETS.has(fontId)) {
           licenseEl.appendChild(document.createTextNode(t('fontInfoPriscillaLicensePrefix')));
           const ccLink = document.createElement('a');
           ccLink.href = 'https://creativecommons.org/publicdomain/zero/1.0/';
@@ -922,8 +931,9 @@
           licenseEl.appendChild(ccLink);
           licenseEl.appendChild(document.createTextNode('.'));
         } else if (meta.license) {
-          licenseEl.appendChild(document.createTextNode(meta.license + ' '));
-          if (/CC0/i.test(meta.license)) {
+          const hasCc0 = /CC0/i.test(meta.license);
+          licenseEl.appendChild(document.createTextNode(hasCc0 ? meta.license + ' ' : meta.license));
+          if (hasCc0) {
             const ccLink = document.createElement('a');
             ccLink.href = 'https://creativecommons.org/publicdomain/zero/1.0/';
             ccLink.target = '_blank';
