@@ -48,15 +48,15 @@ def run_suite() -> int:
             page.dispatch_event("#text-input", "input")
             page.wait_for_timeout(150)
             assert page.locator("#missing-char-warn").evaluate("el => el.classList.contains('hidden')"), "Polish diacritics should all resolve cleanly"
-            page.click(".font-card[data-font='crossbar-lower-11']")
-            page.wait_for_timeout(120)
-            assert page.inner_text("#glyph-count-badge").strip() == "35"
             for fk, expected_cnt in [
                 ("priscilla-script-lower-7", "36"),
                 ("priscilla-block-lower-7", "36"),
                 ("priscilla-simple-caps-7", "36"),
                 ("priscilla-block-caps-8", "36"),
                 ("priscilla-eleven-mesh-11", "35"),
+                ("dillmont-holbein-caps-7", "47"),
+                ("dillmont-gothic-lower-7", "46"),
+                ("dillmont-gothic-caps-10", "36"),
             ]:
                 page.click(f".font-card[data-font='{fk}']")
                 page.wait_for_timeout(100)
@@ -64,6 +64,8 @@ def run_suite() -> int:
                 assert page.locator("#missing-char-warn").evaluate("el => el.classList.contains('hidden')"), f"Polish diacritics should resolve cleanly in {fk}"
 
             # 2b. Font Source & License info modal (on active Priscilla font)
+            page.click(".font-card[data-font='priscilla-eleven-mesh-11']")
+            page.wait_for_timeout(100)
             page.click("#btn-font-info")
             page.wait_for_timeout(100)
             assert page.is_visible("#font-info-modal"), "Font Source & License modal did not open"
@@ -76,9 +78,9 @@ def run_suite() -> int:
             assert not page.is_visible("#font-info-modal"), "Esc did not close Font Source modal"
             print("[PASS] Font Source & License info modal verified (Archive.org + Public Domain / CC0 1.0)")
 
-            page.click(".font-card[data-font='crossbar-lower-11']")
+            page.click(".font-card[data-font='dillmont-gothic-lower-7']")
             page.wait_for_timeout(100)
-            print("[PASS] Polish diacritics & all 7 font presets verified (incl. 5 Priscilla fonts)")
+            print("[PASS] Polish diacritics & public-domain font presets verified (incl. 5 Priscilla + 3 Dillmont Tafel 10 fonts)")
 
             # 3. View switch (Knit Gauge 4:3) + Floats overlay + KH-930 mirror preview
             page.click(".view-btn[data-view='knit']")

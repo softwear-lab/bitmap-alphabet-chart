@@ -179,7 +179,7 @@
 
   let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
   let currentLang = 'en';
-  let activeFontKey = 'script-italic-11';
+  let activeFontKey = 'priscilla-script-lower-7'; // was 'script-italic-11' (temporarily commented out: non-public-domain)
   let activeAlign = 'center';
   let activeView = 'grid';
   let activePngStyle = 'bitmap';
