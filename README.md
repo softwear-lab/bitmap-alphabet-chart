@@ -33,6 +33,7 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 | `crossbar-lower-11` | **Crossbar Lower 11** | `a–z` | 9 (`ą–ż`) | 7 x-h · 11–12 asc · 6 desc |
 | `italian-cutwork-lower-4` | **Italian Cutwork Lower 4** | `a–z` (24 verbatim + `j, n`) | `ą ć ę ł ń ó ś ź ż` | 4 x-height · 9 asc · 4 desc |
 | `priscilla-blackletter-lower-9` | **Priscilla Blackletter Lower 9** | `a–z` | `ą ć ę ł ń ó ś ź ż` | 9 x-height · 14 asc · 3 desc |
+| `antique-cross-stitch-lower-11` | **Antique Cross-Stitch Lower (11r)** | `a–z` | `ą ć ę ł ń ó ś ź ż` | 7 x-ht · 11 asc · 5 desc |
 
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
@@ -121,11 +122,17 @@ Digitized from *The Priscilla Filet Crochet Book* (Belle Robinson, 1911, Fig. 12
 
 ![Priscilla Blackletter Lower 9 specimen](previews/priscilla-blackletter-lower-9.png)
 
+### Antique Cross-Stitch Lower (11r) (`antique-cross-stitch-lower-11`)
+19th-century German cross-stitch lowercase alphabet (`a–z` + Polish diacritics) digitized from Bayerische Staatsbibliothek plate `mab_31962004370189` p.3 (Public Domain).
+
+![Antique Cross-Stitch Lower (11r) specimen](previews/antique-cross-stitch-lower-11.png)
+
 ## Font Sources & License
 - **Priscilla font presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
 - **Brooks font presets (`brooks-numerals-6`, `brooks-floral-caps-10`)**: Cross-stitch charts sourced from Plates 1 and 4 (`COPYRIGHT 1910`) of *Patterns for Cross Stitch, 1913* (Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy).
 - **DMC Couture 7 (`dmc-couture-caps-7`)**: Cross-stitch alphabet & numerals sourced from page 15 of [*L'ABC de la Couture*](https://archive.org/details/abc-de-la-couture) (*Bibliothèque D·M·C*, Éditions Th. de Dillmont, Mulhouse, France; printing `1034`). Public Domain in France/EU (expired 2005).
 - **Dillmont font presets (`dillmont-script-caps-26`, `dillmont-baroque-caps-28`, `dillmont-rococo-caps-35`, `dillmont-holbein-caps-7`, `dillmont-gothic-lower-7`, `dillmont-gothic-caps-10`)**: Cross-stitch calligraphic script, baroque, rococo, holbein serif, and gothic/blackletter alphabets sourced from `Tafeln 2–8, 10` (pp. 6–12, 14) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
+- **Antique Cross-Stitch Lower (11r) (`antique-cross-stitch-lower-11`)**: 19th-century German cross-stitch lowercase alphabet (`a–z` + Polish diacritics) sourced from Bayerische Staatsbibliothek digitized plate `mab_31962004370189` p. 3 (Public Domain).
 - **License**: Original 1900–1914 charts are in the **Public Domain** (pre-1931 / Smithsonian CC0 1.0); *L'ABC de la Couture* is in the **Public Domain in France/EU**. All digitized 1-bit bitmap font data, specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Local Testing
