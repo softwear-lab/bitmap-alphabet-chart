@@ -32,6 +32,7 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 | `script-italic-11` | **Script Italic 11** | `a–z`, `A–Z`, `0–9` | 18 (`ą–ż`, `Ą–Ż`) | 6 x-h · 11 cap · 5 desc |
 | `crossbar-lower-11` | **Crossbar Lower 11** | `a–z` | 9 (`ą–ż`) | 7 x-h · 11–12 asc · 6 desc |
 | `italian-cutwork-lower-4` | **Italian Cutwork Lower 4** | `a–z` (24 verbatim + `j, n`) | `ą ć ę ł ń ó ś ź ż` | 4 x-height · 9 asc · 4 desc |
+| `priscilla-blackletter-lower-9` | **Priscilla Blackletter Lower 9** | `a–z` | `ą ć ę ł ń ó ś ź ż` | 9 x-height · 14 asc · 3 desc |
 
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
@@ -114,6 +115,11 @@ Digitized from [*Alphabete für die Stickerin*](https://archive.org/details/alph
 Digitized from *A Variety of Italian Cutwork* (Boston, p. 23, chart c02; Archive.org `varietyitaliancu00bost`, Public Domain), with `j`, `n`, and Polish diacritics constructed from verbatim source strokes.
 
 ![Italian Cutwork Lower 4 specimen](previews/italian-cutwork-lower-4.png)
+
+### Priscilla Blackletter Lower 9 (`priscilla-blackletter-lower-9`)
+Digitized from *The Priscilla Filet Crochet Book* (Belle Robinson, 1911, Fig. 126, p. 56; Archive.org `priscillafiletc00robi`, Public Domain), with Polish diacritics constructed from verbatim blackletter strokes.
+
+![Priscilla Blackletter Lower 9 specimen](previews/priscilla-blackletter-lower-9.png)
 
 ## Font Sources & License
 - **Priscilla font presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
