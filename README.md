@@ -37,6 +37,8 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 
 | `mab-italic-serif-9` | **Italic Serif Caps 9** | `A–Z`, `&`, `0–9` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 9 cap/digit · 12 asc · 3 desc |
 
+| `mab-ornate-script-9` | **Ornate Script 9** | `A–Z`, `a–z`, `.` | `Ą–Ż`, `ą–ż` (18) | 5 x-ht · 9 cap · 7 desc |
+
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
 
@@ -133,6 +135,11 @@ Digitized from *The Priscilla Filet Crochet Book* (Belle Robinson, 1911, Fig. 12
 Vintage 9-row italic serif capitals, ampersand, numerals, and Polish diacritics from red-on-cream cross-stitch plate `mab_31962004370171__p009__c01_alphabet.png`.
 
 ![Italic Serif Caps 9 specimen](previews/mab-italic-serif-9.png)
+
+### Ornate Script 9 (`mab-ornate-script-9`)
+Vintage ornate script cross-stitch capitals, lowercase, period, and 18 Polish diacritics from red-on-cream plate `mab_31962004370171__p007__c01_alphabet.png`.
+
+![Ornate Script 9 specimen](previews/mab-ornate-script-9.png)
 
 ## Font Sources & License
 - **Priscilla font presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
