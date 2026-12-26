@@ -80,6 +80,21 @@
       scEsc: 'Close Help modal',
       scZoom: 'Zoom preview in / out (outside text box)',
       scZoomReset: 'Reset preview zoom to 100%',
+      scFontNav: 'Previous / next font (or swipe preview)',
+      catAll: 'All',
+      catCompact: '≤9r',
+      catMedium: '10–16r',
+      catDisplay: '17+r',
+      catScript: 'Script',
+      catGothic: 'Gothic',
+      catSerif: 'Serif',
+      catBlock: 'Block',
+      catLower: 'a–z',
+      catDigits: '0–9',
+      fontSearchPlaceholder: 'Search fonts...',
+      fontEmpty: 'No fonts match this filter.',
+      prevFont: 'Previous font (←)',
+      nextFont: 'Next font (→)',
       helpMachineHeading: 'Brother KH-930 / KR-850 & AYAB Tips',
       tipMachine1: '<strong>Mirroring text:</strong> On single-bed Brother machines the purl side faces you while knitting, so always enable <strong>Mirror PNG/BMP (KH-930)</strong> for legible right-side lettering.',
       tipMachine2: '<strong>True 1-bit BMP:</strong> Exports an uncompressed 1bpp Windows BMP accepted natively by <code>img2track</code> and <code>AYAB</code> without color-depth warnings.',
@@ -149,7 +164,7 @@
       helpS1Title: 'Wpisz Tekst i Polskie Znaki',
       helpS1Body: 'Wpisz jedno- lub wieloliniowy napis w polu <strong>Tekst do Dziania</strong>. Kliknij przyciski (<code>ą ć ę ł ń ó ś ź ż</code>) lub rozwiń <strong>Dostępne Znaki</strong>, aby wstawić dowolną literę.',
       helpS2Title: 'Wybierz Font i Odstępy',
-      helpS2Body: 'Przełączaj między 7 wbudowanymi fontami (w tym 5 historycznymi alfabetami haftu krzyżykowego <em>Priscilla</em> z 1914 r. — kliknij ikonę <strong>Źródło</strong> obok nagłówka <strong>Font Pikselowy</strong>, aby zobaczyć źródło i licencję).',
+      helpS2Body: 'Przełączaj między wbudowanymi historycznymi alfabetami, filtruj je według wysokości rzędów i stylu albo przewijaj strzałkami / gestem przesunięcia na podglądzie. Kliknij ikonę <strong>Źródło</strong>, aby zobaczyć źródło i licencję.',
       helpS3Title: 'Sprawdź Przeciągi i Proporcje Dzianiny',
       helpS3Body: 'Przełącz na <strong>Podgląd Dzianiny (4:3)</strong>, aby zobaczyć rzeczywiste proporcje oczek, oraz włącz <strong>Przeciągi</strong>, aby wyłapać nitki dłuższe niż 5 oczek.',
       helpS4Title: 'Eksport dla Brother KH-930 lub Generatora',
@@ -159,6 +174,21 @@
       scEsc: 'Zamknij okno Pomocy',
       scZoom: 'Powiększ / pomniejsz podgląd (poza polem tekstowym)',
       scZoomReset: 'Zresetuj powiększenie do 100%',
+      scFontNav: 'Poprzedni / następny font (lub przesuń palcem podgląd)',
+      catAll: 'Wszystkie',
+      catCompact: '≤9 rz.',
+      catMedium: '10–16 rz.',
+      catDisplay: '17+ rz.',
+      catScript: 'Pisane',
+      catGothic: 'Gotyckie',
+      catSerif: 'Szeryfowe',
+      catBlock: 'Blokowe',
+      catLower: 'a–z',
+      catDigits: '0–9',
+      fontSearchPlaceholder: 'Szukaj fontu...',
+      fontEmpty: 'Brak fontów pasujących do filtra.',
+      prevFont: 'Poprzedni font (←)',
+      nextFont: 'Następny font (→)',
       helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850 i AYAB',
       tipMachine1: '<strong>Odbicie lustrzane napisów:</strong> Na jednołożowej maszynie Brother widzisz lewą stronę dzianiny — zawsze włącz <strong>Lustro PNG/BMP (KH-930)</strong>, aby tekst był czytelny po prawej stronie.',
       tipMachine2: '<strong>Prawdziwe BMP 1-bit:</strong> Zapisuje nieskompresowany 1-bitowy plik Windows BMP akceptowany bezpośrednio przez <code>img2track</code> i <code>AYAB</code>.',
@@ -177,15 +207,20 @@
     }
   };
 
+  const ZOOM_STEPS = [0.15, 0.25, 0.35, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0];
+
   let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
   let currentLang = 'en';
   let activeFontKey = 'priscilla-script-lower-7'; // was 'script-italic-11' (temporarily commented out: non-public-domain)
+  let activeCategory = 'all';
+  let fontSearchQuery = '';
   let activeAlign = 'center';
   let activeView = 'grid';
   let activePngStyle = 'bitmap';
   let zoomLevel = 1.0;
   let lastGrid = [];
   let lastFloatStats = null;
+  const fontMetaIndex = new Map();
 
   const SVG_SUN = '<svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
   const SVG_MOON = '<svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -249,6 +284,20 @@
     });
     const langBtn = document.getElementById('lang-toggle-btn');
     if (langBtn) langBtn.textContent = currentLang.toUpperCase();
+    const searchEl = document.getElementById('font-search');
+    if (searchEl) searchEl.placeholder = t('fontSearchPlaceholder');
+    const prevBtn = document.getElementById('btn-font-prev');
+    if (prevBtn) {
+      prevBtn.title = t('prevFont');
+      prevBtn.setAttribute('aria-label', t('prevFont'));
+    }
+    const nextBtn = document.getElementById('btn-font-next');
+    if (nextBtn) {
+      nextBtn.title = t('nextFont');
+      nextBtn.setAttribute('aria-label', t('nextFont'));
+    }
+    const emptyEl = document.getElementById('font-empty-state');
+    if (emptyEl) emptyEl.textContent = t('fontEmpty');
     updatePrimaryDownloadLabel();
     updateReadouts();
     if (broadcast) {
@@ -581,10 +630,13 @@
       }
     }
 
+    const drawMinorGrid = cell >= 5;
+    const drawFiveGrid = cell >= 4;
     for (let x = 0; x <= w; x++) {
-      const px = marginLeft + x * cell + 0.5;
       const isMajor = (x === 0 || x === w || x % 10 === 0);
       const isFive = !isMajor && x % 5 === 0;
+      if (!isMajor && (!drawFiveGrid || (!isFive && !drawMinorGrid))) continue;
+      const px = marginLeft + x * cell + 0.5;
       ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
       ctx.lineWidth = isMajor ? 1.4 : 1;
       ctx.beginPath();
@@ -593,10 +645,11 @@
       ctx.stroke();
     }
     for (let y = 0; y <= h; y++) {
-      const py = marginTop + y * cell + 0.5;
       const knitRow = h - y;
       const isMajor = (y === 0 || y === h || knitRow % 10 === 0);
       const isFive = !isMajor && knitRow % 5 === 0;
+      if (!isMajor && (!drawFiveGrid || (!isFive && !drawMinorGrid))) continue;
+      const py = marginTop + y * cell + 0.5;
       ctx.strokeStyle = isMajor ? 'rgba(232, 74, 146, 0.72)' : (isFive ? 'rgba(120, 110, 120, 0.55)' : 'rgba(140, 130, 140, 0.25)');
       ctx.lineWidth = isMajor ? 1.4 : 1;
       ctx.beginPath();
@@ -605,13 +658,14 @@
       ctx.stroke();
     }
 
+    const labelStep = cell < 6 ? 10 : 5;
     ctx.fillStyle = isLight ? '#574853' : '#b8a8b4';
     ctx.font = '600 10px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     for (let y = 0; y < h; y++) {
       const knitRow = h - y;
-      if (knitRow === 1 || knitRow === h || knitRow % 5 === 0) {
+      if (knitRow === 1 || knitRow === h || knitRow % labelStep === 0) {
         ctx.fillText(String(knitRow), marginLeft - 6, marginTop + (y + 0.5) * cell);
       }
     }
@@ -619,7 +673,7 @@
     ctx.textBaseline = 'top';
     for (let x = 0; x < w; x++) {
       const colNum = x + 1;
-      if (colNum === 1 || colNum === w || colNum % 5 === 0) {
+      if (colNum === 1 || colNum === w || colNum % labelStep === 0) {
         ctx.fillText(String(colNum), marginLeft + (x + 0.5) * cell, marginTop + h * cell + 7);
       }
     }
@@ -636,14 +690,14 @@
 
     if (activeView === 'grid') {
       const baseCell = Math.max(8, Math.min(20, Math.floor(760 / Math.max(w, 24))));
-      const cell = Math.max(4, Math.round(baseCell * zoomLevel));
+      const cell = Math.max(2, Math.round(baseCell * zoomLevel));
       drawBrotherGridToCanvas(canvas, grid, { cell, showFloats });
     } else {
       const ctx = canvas.getContext('2d');
       const isLight = currentTheme === 'light';
       const baseH = Math.max(6, Math.min(16, Math.floor(620 / Math.max(w, 24))));
-      const stH = Math.max(4, Math.round(baseH * zoomLevel));
-      const stW = Math.max(5, Math.round(stH * 1.333));
+      const stH = Math.max(2, Math.round(baseH * zoomLevel));
+      const stW = Math.max(3, Math.round(stH * 1.333));
       const pad = 18;
       canvas.width = w * stW + pad * 2;
       canvas.height = h * stH + pad * 2;
@@ -651,6 +705,7 @@
       ctx.fillStyle = isLight ? '#ede5ea' : '#181418';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      const drawStitchV = stH >= 5;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const isFg = grid[y][x] === 1;
@@ -659,13 +714,15 @@
           ctx.fillStyle = isFg ? '#241a22' : '#f3ece4';
           ctx.fillRect(cx, cy, stW, stH);
 
-          ctx.strokeStyle = isFg ? 'rgba(255,255,255,0.12)' : 'rgba(60,40,55,0.12)';
-          ctx.lineWidth = Math.max(1, stH * 0.14);
-          ctx.beginPath();
-          ctx.moveTo(cx + stW * 0.2, cy + stH * 0.15);
-          ctx.lineTo(cx + stW * 0.5, cy + stH * 0.85);
-          ctx.lineTo(cx + stW * 0.8, cy + stH * 0.15);
-          ctx.stroke();
+          if (drawStitchV) {
+            ctx.strokeStyle = isFg ? 'rgba(255,255,255,0.12)' : 'rgba(60,40,55,0.12)';
+            ctx.lineWidth = Math.max(1, stH * 0.14);
+            ctx.beginPath();
+            ctx.moveTo(cx + stW * 0.2, cy + stH * 0.15);
+            ctx.lineTo(cx + stW * 0.5, cy + stH * 0.85);
+            ctx.lineTo(cx + stW * 0.8, cy + stH * 0.15);
+            ctx.stroke();
+          }
         }
       }
     }
@@ -1006,19 +1063,239 @@
       btn.addEventListener('click', () => insertAtCursor(btn.getAttribute('data-ch')));
     });
 
-    // Font selector
-    document.querySelectorAll('#font-selector .font-card').forEach(btn => {
+    // Font catalog classification, compact badges, filtering & navigation
+    function classifyFont(fontKey, btn) {
+      const font = window.BITMAP_FONTS && window.BITMAP_FONTS[fontKey];
+      const nameEl = btn.querySelector('.font-card-name');
+      const metaEl = btn.querySelector('.font-card-meta');
+      const label = nameEl ? nameEl.textContent.trim() : fontKey;
+      const meta = metaEl ? metaEl.textContent.trim() : '';
+
+      let height = 0;
+      if (font) {
+        height = Number(font.cap_height || font.x_height || 0);
+        if (!height && font.glyphs) {
+          for (const g of Object.values(font.glyphs)) {
+            if (g && g.length > height) height = g.length;
+          }
+        }
+      }
+      if (!height) {
+        const m = fontKey.match(/(\d+)$/);
+        if (m) height = Number(m[1]);
+      }
+
+      const glyphKeys = font && font.glyphs ? Object.keys(font.glyphs) : [];
+      const hasLower = glyphKeys.some(ch => ch >= 'a' && ch <= 'z');
+      const hasDigits = glyphKeys.some(ch => ch >= '0' && ch <= '9');
+
+      const hay = `${fontKey} ${label} ${meta} ${(font && font.description) || ''}`.toLowerCase();
+      const cats = new Set(['all']);
+
+      if (height <= 9) cats.add('compact');
+      else if (height <= 16) cats.add('medium');
+      else cats.add('display');
+
+      if (/(script|cursive|italic|chancery|floriated)/.test(hay)) cats.add('script');
+      if (/(gothic|blackletter|fraktur|uncial|lombardic|heraldic)/.test(hay)) cats.add('gothic');
+      if (/(roman|serif|didone|slab|egyptian|tuscan|antique|holbein)/.test(hay)) cats.add('serif');
+      if (/(block|filet|sans|simple|craft|cutwork|openwork|numerals|eleven-mesh|condensed|mini)/.test(hay)) cats.add('block');
+
+      if (hasLower) cats.add('lower');
+      if (hasDigits) cats.add('digits');
+
+      return {
+        key: fontKey,
+        label,
+        height,
+        cats,
+        searchText: `${label} ${meta} ${fontKey}`.toLowerCase()
+      };
+    }
+
+    const fontSelectorEl = document.getElementById('font-selector');
+    const allFontCards = Array.from(fontSelectorEl.querySelectorAll('.font-card'));
+
+    // Enhance each card with a compact top row + row-height badge
+    allFontCards.forEach(btn => {
+      const key = btn.getAttribute('data-font');
+      const info = classifyFont(key, btn);
+      fontMetaIndex.set(key, info);
+
+      const nameEl = btn.querySelector('.font-card-name');
+      if (nameEl && !btn.querySelector('.font-card-top')) {
+        const topRow = document.createElement('div');
+        topRow.className = 'font-card-top';
+        btn.insertBefore(topRow, nameEl);
+        topRow.appendChild(nameEl);
+        if (info.height > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'font-height-badge';
+          badge.textContent = `${info.height}r`;
+          topRow.appendChild(badge);
+        }
+      }
+    });
+
+    // Empty-state node inside #font-selector
+    const fontEmptyEl = document.createElement('div');
+    fontEmptyEl.id = 'font-empty-state';
+    fontEmptyEl.className = 'font-empty-state hidden';
+    fontEmptyEl.textContent = t('fontEmpty');
+    fontSelectorEl.appendChild(fontEmptyEl);
+
+    function getVisibleFontCards() {
+      return allFontCards.filter(btn => !btn.classList.contains('is-filtered-out'));
+    }
+
+    function updatePreviewFontPill() {
+      const visible = getVisibleFontCards();
+      const idx = visible.findIndex(b => b.getAttribute('data-font') === activeFontKey);
+      const info = fontMetaIndex.get(activeFontKey);
+      const nameEl = document.getElementById('preview-font-pill-name');
+      const idxEl = document.getElementById('preview-font-pill-idx');
+      if (nameEl) nameEl.textContent = info ? info.label : activeFontKey;
+      if (idxEl) {
+        if (idx >= 0) {
+          idxEl.textContent = `${idx + 1} / ${visible.length}`;
+        } else {
+          const allIdx = allFontCards.findIndex(b => b.getAttribute('data-font') === activeFontKey);
+          idxEl.textContent = allIdx >= 0 ? `${allIdx + 1} / ${allFontCards.length}` : '';
+        }
+      }
+      const prevBtn = document.getElementById('btn-font-prev');
+      const nextBtn = document.getElementById('btn-font-next');
+      const navList = visible.length > 0 ? visible : allFontCards;
+      const disabled = navList.length <= 1;
+      if (prevBtn) prevBtn.disabled = disabled;
+      if (nextBtn) nextBtn.disabled = disabled;
+    }
+
+    function applyFontFilter() {
+      const q = fontSearchQuery.trim().toLowerCase();
+      let shown = 0;
+      allFontCards.forEach(btn => {
+        const key = btn.getAttribute('data-font');
+        const info = fontMetaIndex.get(key);
+        const matchCat = activeCategory === 'all' || (info && info.cats.has(activeCategory));
+        const matchSearch = !q || (info && info.searchText.includes(q));
+        const visible = matchCat && matchSearch;
+        btn.classList.toggle('is-filtered-out', !visible);
+        if (visible) shown++;
+      });
+      fontEmptyEl.classList.toggle('hidden', shown > 0);
+      const countBadge = document.getElementById('font-count-badge');
+      if (countBadge) {
+        countBadge.textContent = shown === allFontCards.length
+          ? `${allFontCards.length}`
+          : `${shown}/${allFontCards.length}`;
+      }
+      updatePreviewFontPill();
+    }
+
+    function selectFont(fontKey, opts = {}) {
+      const targetBtn = allFontCards.find(b => b.getAttribute('data-font') === fontKey);
+      if (!targetBtn) return;
+      activeFontKey = fontKey;
+      allFontCards.forEach(b => {
+        const on = b === targetBtn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (opts.scrollIntoView && !targetBtn.classList.contains('is-filtered-out')) {
+        targetBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      updatePreviewFontPill();
+      renderGlyphGrid();
+      rebuildChart();
+    }
+
+    function stepFont(delta) {
+      const visible = getVisibleFontCards();
+      const list = visible.length > 0 ? visible : allFontCards;
+      if (list.length <= 1) return;
+      const currentIdx = list.findIndex(b => b.getAttribute('data-font') === activeFontKey);
+      let nextIdx;
+      if (currentIdx === -1) {
+        nextIdx = delta > 0 ? 0 : list.length - 1;
+      } else {
+        nextIdx = (currentIdx + delta + list.length) % list.length;
+      }
+      const nextKey = list[nextIdx].getAttribute('data-font');
+      selectFont(nextKey, { scrollIntoView: true });
+    }
+
+    allFontCards.forEach(btn => {
       btn.addEventListener('click', () => {
-        activeFontKey = btn.getAttribute('data-font');
-        document.querySelectorAll('#font-selector .font-card').forEach(b => {
-          const on = b === btn;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        renderGlyphGrid();
-        rebuildChart();
+        selectFont(btn.getAttribute('data-font'), { scrollIntoView: false });
       });
     });
+
+    // Category filter pills
+    document.querySelectorAll('#font-cat-pills .cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.getAttribute('data-cat') || 'all';
+        document.querySelectorAll('#font-cat-pills .cat-pill').forEach(p => {
+          const on = p === pill;
+          p.classList.toggle('active', on);
+          p.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        applyFontFilter();
+      });
+    });
+
+    // Quick search filter
+    const fontSearchEl = document.getElementById('font-search');
+    if (fontSearchEl) {
+      fontSearchEl.addEventListener('input', () => {
+        fontSearchQuery = fontSearchEl.value || '';
+        applyFontFilter();
+      });
+    }
+
+    // Preview prev/next font arrow buttons
+    const prevFontBtn = document.getElementById('btn-font-prev');
+    const nextFontBtn = document.getElementById('btn-font-next');
+    if (prevFontBtn) prevFontBtn.addEventListener('click', () => stepFont(-1));
+    if (nextFontBtn) nextFontBtn.addEventListener('click', () => stepFont(1));
+
+    // Preview swipe left/right gesture to switch fonts
+    const canvasViewportEl = document.getElementById('canvas-viewport');
+    if (canvasViewportEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartTime = 0;
+      let touchStartScrollLeft = 0;
+      let touchTracking = false;
+
+      canvasViewportEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) {
+          touchTracking = false;
+          return;
+        }
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchStartTime = Date.now();
+        touchStartScrollLeft = canvasViewportEl.scrollLeft;
+        touchTracking = true;
+      }, { passive: true });
+
+      canvasViewportEl.addEventListener('touchend', (e) => {
+        if (!touchTracking || e.changedTouches.length !== 1) return;
+        touchTracking = false;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        const dt = Date.now() - touchStartTime;
+        const scrolledHoriz = Math.abs(canvasViewportEl.scrollLeft - touchStartScrollLeft) > 8;
+        if (!scrolledHoriz && dt < 650 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepFont(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    applyFontFilter();
 
     // Alignment switch
     document.querySelectorAll('#align-switch .seg-btn').forEach(btn => {
@@ -1066,17 +1343,42 @@
     });
     document.getElementById('chk-preview-mirror').addEventListener('change', renderCanvas);
 
-    // Zoom controls
+    // Expanded Zoom controls (15%–600% stepped + Ctrl/Cmd wheel)
+    const minZoom = ZOOM_STEPS[0];
+    const maxZoom = ZOOM_STEPS[ZOOM_STEPS.length - 1];
     const updateZoom = (next) => {
-      zoomLevel = Math.max(0.5, Math.min(2.5, Math.round(next * 100) / 100));
+      zoomLevel = Math.max(minZoom, Math.min(maxZoom, Math.round(next * 100) / 100));
       document.getElementById('zoom-val').textContent = `${Math.round(zoomLevel * 100)}%`;
+      const outBtn = document.getElementById('btn-zoom-out');
+      const inBtn = document.getElementById('btn-zoom-in');
+      if (outBtn) outBtn.disabled = zoomLevel <= minZoom;
+      if (inBtn) inBtn.disabled = zoomLevel >= maxZoom;
       renderCanvas();
     };
-    document.getElementById('btn-zoom-out').addEventListener('click', () => updateZoom(zoomLevel - 0.25));
-    document.getElementById('btn-zoom-in').addEventListener('click', () => updateZoom(zoomLevel + 0.25));
+    const stepZoom = (dir) => {
+      if (dir > 0) {
+        const next = ZOOM_STEPS.find(z => z > zoomLevel + 0.001);
+        updateZoom(next !== undefined ? next : maxZoom);
+      } else {
+        let prev = minZoom;
+        for (const z of ZOOM_STEPS) {
+          if (z < zoomLevel - 0.001) prev = z;
+        }
+        updateZoom(prev);
+      }
+    };
+    document.getElementById('btn-zoom-out').addEventListener('click', () => stepZoom(-1));
+    document.getElementById('btn-zoom-in').addEventListener('click', () => stepZoom(1));
     document.getElementById('zoom-val').addEventListener('click', () => updateZoom(1.0));
+    if (canvasViewportEl) {
+      canvasViewportEl.addEventListener('wheel', (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        stepZoom(e.deltaY < 0 ? 1 : -1);
+      }, { passive: false });
+    }
 
-    // Global keyboard shortcuts (?, Esc, +, -, 0)
+    // Global keyboard shortcuts (?, Esc, +, -, 0, ArrowLeft, ArrowRight)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (fontInfoCtrl && fontInfoCtrl.isOpen()) {
@@ -1094,11 +1396,17 @@
         e.preventDefault();
         if (helpCtrl) helpCtrl.toggleModal();
       } else if (e.key === '+' || e.key === '=') {
-        updateZoom(zoomLevel + 0.25);
+        stepZoom(1);
       } else if (e.key === '-') {
-        updateZoom(zoomLevel - 0.25);
+        stepZoom(-1);
       } else if (e.key === '0') {
         updateZoom(1.0);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepFont(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepFont(1);
       }
     });
 

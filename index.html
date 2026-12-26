@@ -32,7 +32,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="app-container">
@@ -85,11 +85,32 @@ Lab</textarea>
           <!-- Group 2: Font Preset & Alignment -->
           <section class="sidebar-group">
             <div class="group-heading-row">
-              <div class="group-heading" data-i18n="fontHeading">Bitmap Font</div>
+              <div class="group-heading">
+                <span data-i18n="fontHeading">Bitmap Font</span>
+                <span class="font-count-badge" id="font-count-badge"></span>
+              </div>
               <button type="button" class="font-info-btn" id="btn-font-info" title="Font source &amp; license info" aria-label="Font source &amp; license info">
                 <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span data-i18n="fontInfoBtn">Source</span>
               </button>
+            </div>
+            <div class="font-filter-bar">
+              <div class="font-search-wrap">
+                <svg class="sl-icon sl-icon-xs font-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="font-search" class="font-search-input" placeholder="Search fonts..." aria-label="Search fonts" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="font-cat-pills" id="font-cat-pills" role="tablist" aria-label="Font categories">
+                <button type="button" class="cat-pill active" data-cat="all" role="tab" aria-selected="true" data-i18n="catAll">All</button>
+                <button type="button" class="cat-pill" data-cat="compact" role="tab" aria-selected="false" data-i18n="catCompact">≤9r</button>
+                <button type="button" class="cat-pill" data-cat="medium" role="tab" aria-selected="false" data-i18n="catMedium">10–16r</button>
+                <button type="button" class="cat-pill" data-cat="display" role="tab" aria-selected="false" data-i18n="catDisplay">17+r</button>
+                <button type="button" class="cat-pill" data-cat="script" role="tab" aria-selected="false" data-i18n="catScript">Script</button>
+                <button type="button" class="cat-pill" data-cat="gothic" role="tab" aria-selected="false" data-i18n="catGothic">Gothic</button>
+                <button type="button" class="cat-pill" data-cat="serif" role="tab" aria-selected="false" data-i18n="catSerif">Serif</button>
+                <button type="button" class="cat-pill" data-cat="block" role="tab" aria-selected="false" data-i18n="catBlock">Block</button>
+                <button type="button" class="cat-pill" data-cat="lower" role="tab" aria-selected="false" data-i18n="catLower">a–z</button>
+                <button type="button" class="cat-pill" data-cat="digits" role="tab" aria-selected="false" data-i18n="catDigits">0–9</button>
+              </div>
             </div>
             <div class="font-pill-grid" id="font-selector" role="radiogroup" aria-label="Bitmap Font">
               <!-- Temporarily commented out: non-public-domain fonts
@@ -326,6 +347,14 @@ Lab</textarea>
                 <span class="font-card-name">Priscilla Numerals 12</span>
                 <span class="font-card-meta">12-row numerals · 0–9</span>
               </button>
+              <button type="button" class="font-card" data-font="mab-lombardic-caps-9" aria-pressed="false">
+                <span class="font-card-name">MAB Lombardic Caps 9</span>
+                <span class="font-card-meta">9-row Lombardic · A–Z, 0–9, PL</span>
+              </button>
+              <button type="button" class="font-card" data-font="dillmont-gothic-outline-20" aria-pressed="false">
+                <span class="font-card-name">Dillmont Gothic Outline 20</span>
+                <span class="font-card-meta">20-row Gothic · A–Z, PL</span>
+              </button>
             </div>
 
             <div class="align-row">
@@ -497,8 +526,20 @@ Lab</textarea>
           </div>
         </div>
 
-        <div class="canvas-viewport" id="canvas-viewport">
-          <canvas id="chart-canvas"></canvas>
+        <div class="canvas-stage" id="canvas-stage">
+          <button type="button" class="preview-nav-btn preview-nav-prev" id="btn-font-prev" aria-label="Previous font" title="Previous font (←)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="canvas-viewport" id="canvas-viewport">
+            <canvas id="chart-canvas"></canvas>
+          </div>
+          <button type="button" class="preview-nav-btn preview-nav-next" id="btn-font-next" aria-label="Next font" title="Next font (→)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="preview-font-pill" id="preview-font-pill" aria-live="polite">
+            <span class="preview-font-pill-name" id="preview-font-pill-name"></span>
+            <span class="preview-font-pill-idx" id="preview-font-pill-idx"></span>
+          </div>
         </div>
       </section>
     </main>
@@ -559,6 +600,7 @@ Lab</textarea>
               <tr><td><kbd>Esc</kbd></td><td data-i18n="scEsc">Close Help modal</td></tr>
               <tr><td><kbd>+</kbd> / <kbd>-</kbd></td><td data-i18n="scZoom">Zoom preview in / out (outside text box)</td></tr>
               <tr><td><kbd>0</kbd></td><td data-i18n="scZoomReset">Reset preview zoom to 100%</td></tr>
+              <tr><td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td data-i18n="scFontNav">Previous / next font (or swipe preview)</td></tr>
             </tbody>
           </table>
         </div>
@@ -621,7 +663,7 @@ Lab</textarea>
     <span class="toast-message"></span>
   </div>
 
-  <script src="fonts-data.js?v=5"></script>
-  <script src="app.js?v=3"></script>
+  <script src="fonts-data.js?v=6"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

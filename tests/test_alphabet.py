@@ -142,6 +142,36 @@ def run_suite() -> int:
             assert "Download" in page.inner_text("#btn-download-png")
             print("[PASS] EN / PL language toggle")
 
+            # 6b. Expanded zoom (15% - 600%), category filter & preview prev/next arrows
+            for _ in range(5):
+                page.click("#btn-zoom-out")
+            assert page.inner_text("#zoom-val").strip() == "15%", f"Expected 15% min zoom, got {page.inner_text('#zoom-val')}"
+            page.click("#zoom-val")
+            assert page.inner_text("#zoom-val").strip() == "100%"
+            for _ in range(8):
+                page.click("#btn-zoom-in")
+            assert page.inner_text("#zoom-val").strip() == "600%", f"Expected 600% max zoom, got {page.inner_text('#zoom-val')}"
+            page.click("#zoom-val")
+
+            total_cards = page.locator("#font-selector .font-card:not(.is-filtered-out)").count()
+            assert total_cards >= 50, f"Expected >=50 visible font cards in All view, got {total_cards}"
+            page.click("#font-cat-pills .cat-pill[data-cat='gothic']")
+            gothic_cards = page.locator("#font-selector .font-card:not(.is-filtered-out)").count()
+            assert 0 < gothic_cards < total_cards, f"Expected gothic subset, got {gothic_cards}/{total_cards}"
+            page.click("#font-cat-pills .cat-pill[data-cat='all']")
+            assert page.locator("#font-selector .font-card:not(.is-filtered-out)").count() == total_cards
+
+            before_font = page.locator("#font-selector .font-card.active").get_attribute("data-font")
+            page.click("#btn-font-next")
+            page.wait_for_timeout(80)
+            after_next = page.locator("#font-selector .font-card.active").get_attribute("data-font")
+            assert after_next != before_font, "Preview Next button should switch active font"
+            page.click("#btn-font-prev")
+            page.wait_for_timeout(80)
+            after_prev = page.locator("#font-selector .font-card.active").get_attribute("data-font")
+            assert after_prev == before_font, "Preview Prev button should restore previous font"
+            print(f"[PASS] Expanded zoom (15%-600%), category filter ({gothic_cards}/{total_cards} gothic), & preview prev/next arrows")
+
             # 7. Embedded mode (?embed=1) + Open in Chart Generator handoff
             page.goto(f"http://127.0.0.1:{port}/index.html?embed=1", wait_until="networkidle")
             assert page.is_visible("#btn-send-to-chartgen"), "Handoff button should show in embed mode"

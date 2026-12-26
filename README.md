@@ -113,6 +113,10 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 
 | `priscilla-numerals-12` | **Priscilla Numerals 12** | 0–9 | — | 12-row digits |
 
+| `mab-lombardic-caps-9` | **MAB Lombardic Caps 9** | A–Z, 0–9, . | Yes (9) | 9-row cap · −4 desc (G/J/Y/Q) |
+
+| `dillmont-gothic-outline-20` | **Dillmont Gothic Outline 20** | A–Z | Yes (9) | 20-row cap · −7 desc (Y/J/P) |
+
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
 
@@ -399,6 +403,16 @@ Compact 9-row Arts & Crafts diamond-serif uppercase alphabet with companion 6-ro
 Bold 12-row Didone / serif display numerals 0–9 (Belle Robinson, The Priscilla Netting Book, 1914, p. 45, Fig. 101).
 
 ![Priscilla Numerals 12 specimen](previews/priscilla-numerals-12.png)
+
+### MAB Lombardic Caps 9 (`mab-lombardic-caps-9`)
+Decorative 9-row Lombardic scrolled uppercase alphabet with bold Didone numerals 0–9, crafted J/Y, and Polish diacritics (Harvard Library 31962004370171, p. 6).
+
+![MAB Lombardic Caps 9 specimen](previews/mab-lombardic-caps-9.png)
+
+### Dillmont Gothic Outline 20 (`dillmont-gothic-outline-20`)
+Delicate 20-row outlined Gothic / Blackletter uppercase alphabet with crafted I and Polish diacritics (Thérèse de Dillmont, Alphabete für die Stickerei, Tafel 9).
+
+![Dillmont Gothic Outline 20 specimen](previews/dillmont-gothic-outline-20.png)
 
 ## Font Sources & License
 - **Priscilla Cross Stitch presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
