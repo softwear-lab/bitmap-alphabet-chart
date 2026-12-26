@@ -49,6 +49,12 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 
 | `kirchmaier-serif-caps-9` | **Kirchmaier Serif (9-row)** | `A–Z`, `&` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 9 cap · 12 asc · 2 desc |
 
+| `italian-cutwork-uncial-10` | **Italian Cutwork Uncial (10-row)** | `A–Z`, `0–9` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 10 cap · 7 digit · 5 desc |
+
+| `mab-gothic-lower-7` | **MAB Gothic Lower (7-row)** | `a–z`, `0–9` | `ą ć ę ł ń ó ś ź ż` | 7 x-ht · 10 asc · 4 desc |
+
+| `mab-blackletter-light-9` | **MAB Blackletter Light (9-row)** | `A–Z`, `0–9` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 9 cap · 6 digit · 3 desc |
+
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
 
@@ -175,6 +181,21 @@ Compact 7-row serif filet crochet capitals (`A–Z` + Polish diacritics) paired 
 9-row Victorian slab-serif filet crochet capitals (`A–Z`, `&` + Polish diacritics) digitized from Hugo W. Kirchmaier's *The New Filet Crochet Book, Number 1* (1912, No. 56, 9 meshes, p. 34; Public Domain).
 
 ![Kirchmaier Serif (9-row) specimen](previews/kirchmaier-serif-caps-9.png)
+
+### Italian Cutwork Uncial (10-row) (`italian-cutwork-uncial-10`)
+Ornate 10-row Italian Uncial/Lombardic filet & cutwork capitals (`A–Z` + Polish diacritics) paired with matching 7-row numerals (`0–9`) digitized from *A Variety of Italian Cutwork* (Boston, p. 28; Public Domain).
+
+![Italian Cutwork Uncial (10-row) specimen](previews/italian-cutwork-uncial-10.png)
+
+### MAB Gothic Lower (7-row) (`mab-gothic-lower-7`)
+Compact 7-row x-height narrow Gothic/Fraktur lowercase alphabet (`a–z` + Polish diacritics) and matching numerals (`0–9`) digitized from Harvard Library plate `mab_31962004370171` p. 5 (Public Domain).
+
+![MAB Gothic Lower (7-row) specimen](previews/mab-gothic-lower-7.png)
+
+### MAB Blackletter Light (9-row) (`mab-blackletter-light-9`)
+Delicate open/lace 9-row Blackletter cross-stitch capitals (`A–Z` + Polish diacritics) paired with matching italic numerals (`0–9`) digitized from Harvard Library plate `mab_31962004370171` p. 8 (Public Domain).
+
+![MAB Blackletter Light (9-row) specimen](previews/mab-blackletter-light-9.png)
 
 ## Font Sources & License
 - **Priscilla Cross Stitch presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
