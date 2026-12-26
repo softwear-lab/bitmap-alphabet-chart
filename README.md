@@ -55,6 +55,64 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 
 | `mab-blackletter-light-9` | **MAB Blackletter Light (9-row)** | `A–Z`, `0–9` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 9 cap · 6 digit · 3 desc |
 
+| `mab-condensed-caps-16` | **MAB Condensed Caps (16-row)** | `A–Z` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 16 cap · 20 asc · 3 desc |
+
+| `italian-cutwork-roman-13` | **Italian Cutwork Roman (13-row)** | A–Z (26) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 13-row cap (Q −2 desc) · 17-row diacritic asc |
+
+| `kirchmaier-mini-5` | **Kirchmaier Mini (5-row)** | A–Z (26), 0–9 (10) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 5-row cap & numeral · 8-row diacritic asc |
+
+| `kirchmaier-tuscan-14` | **Kirchmaier Tuscan (14-row)** | A–Z (26), 0–9 (10) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 14-row cap · 11-row num · 18-row diacritic asc |
+
+| `italian-cutwork-openwork-18` | **Italian Cutwork Openwork (18-row)** | A–Z (26) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 18-row cap (T +1 asc, Q −2 desc) · 23-row diacritic asc |
+
+| `mab-didone-12` | **MAB Didone Roman (12-row)** | A–Z (26), a–z (26), . (1) | Ą–Ż (9), ą–ż (9) | 12-row cap/asc · 7-row x · −5 desc |
+
+| `mab-didone-italic-12` | **MAB Didone Italic (12-row)** | A–Z (26), a–z (26), . (1) | Ą–Ż (9), ą–ż (9) | 12-row cap/asc · 7-row x · −7 desc |
+
+| `mab-slab-7` | **MAB Slab Serif (7-row)** | A–Z (26), a–z (26) | Ą–Ż (9), ą–ż (9) | 7-row cap/asc · 5-row x · −3 desc |
+
+| `mab-roman-10` | **MAB Roman Caps (10-row)** | A–Z (26), 0–9 (10), . (1) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 10-row cap · 9-row num · 14-row diacritic asc |
+
+| `mab-cursive-10` | **MAB Calligraphic Cursive (10-row)** | A–Z (26), a–z (26), . (1) | Ą–Ż (9), ą–ż (9) | 10-row cap/asc · 4-row x · −7 desc |
+
+| `mab-fraktur-caps-11` | **MAB Fraktur Caps (11-row)** | A–Z (26) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 11-row cap (D, T +1 asc · P, J, Y −3/−4 desc) |
+
+| `mab-egyptian-caps-11` | **MAB Egyptian Caps (11-row)** | A–Z (26) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 11-row cap (Q −3 desc) · 15-row diacritic asc |
+
+| `dillmont-uncial-20` | **Dillmont Uncial (20-row)** | A–Z (26) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 20-row cap (Y −4 desc) · 25-row diacritic asc |
+
+| `mab-light-serif-7` | **MAB Light Serif (7-row)** | A–Z (26), a–z (26), . (1) | Ą–Ż (9), ą–ż (9) | 7-row cap/asc · 5-row x · −3 desc |
+
+| `mab-gothic-caps-9` | **MAB Gothic Caps (9-row)** | A–Z (26), 0–9 (10), . (1) | Ą Ć Ę Ł Ń Ó Ś Ź Ż (9) | 9-row cap (F, H, I, J, Y −3/−4 desc) · 6–9-row num |
+
+| `mab-script-mini-7` | **MAB Script Mini 7** | A–Z, a–z, . | Yes (18) | 7-row cap · 4-row x-height · −4 desc |
+
+| `kirchmaier-serif-caps-7` | **Kirchmaier Serif Caps 7** | A–Z | Yes (9) | 7-row cap · −2 ogonek |
+
+| `kirchmaier-roman-caps-9` | **Kirchmaier Roman Caps 9** | A–Z | Yes (9) | 9-row cap · −2 ogonek |
+
+| `mab-script-caps-9` | **MAB Script Caps 9** | A–Z | Yes (9) | 9-row cap · −6 desc (G/J/Y) |
+
+| `mab-bold-italic-9` | **MAB Bold Italic 9** | A–Z, 0–9 | Yes (9) | 9-row cap · −3 desc (9/Ą/Ę) |
+
+| `mab-tuscan-caps-19` | **MAB Tuscan Caps 19** | A–Z | Yes (9) | 19-row cap · −3 desc (Q/Ą/Ę) |
+
+| `dillmont-chancery-lower-7` | **Dillmont Chancery Lower 7** | a–z | Yes (9) | 7-row x-height · 15-row asc · −7 desc |
+
+| `dillmont-fraktur-lower-8` | **Dillmont Fraktur Lower 8** | a–z | Yes (9) | 8-row x-height · 15-row asc · −6 desc |
+
+| `dillmont-tuscan-caps-25` | **Dillmont Tuscan Caps 25** | A–Z | Yes (9) | 25-row cap · −4 ogonek |
+
+| `dillmont-heraldic-caps-32` | **Dillmont Heraldic Caps 32** | A–Z | Yes (9) | 31–34 row cap · −5 ogonek |
+
+| `priscilla-blackletter-caps-27` | **Priscilla Blackletter Caps 27** | A–Z | Yes (9) | 27-row cap · −5 desc (P/J/Y) |
+
+| `priscilla-floriated-script-23` | **Priscilla Floriated Script 23** | A–Z | Yes (9) | 23-row cap · −4 desc (J/Ą/Ę) |
+
+| `priscilla-craft-caps-9` | **Priscilla Craft Caps 9** | A–Z, 0–9 | Yes (9) | 9-row cap · 6-row num · −2 ogonek |
+
+| `priscilla-numerals-12` | **Priscilla Numerals 12** | 0–9 | — | 12-row digits |
+
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
 
@@ -196,6 +254,151 @@ Compact 7-row x-height narrow Gothic/Fraktur lowercase alphabet (`a–z` + Polis
 Delicate open/lace 9-row Blackletter cross-stitch capitals (`A–Z` + Polish diacritics) paired with matching italic numerals (`0–9`) digitized from Harvard Library plate `mab_31962004370171` p. 8 (Public Domain).
 
 ![MAB Blackletter Light (9-row) specimen](previews/mab-blackletter-light-9.png)
+
+### MAB Condensed Caps (16-row) (`mab-condensed-caps-16`)
+Tall, slender 16-row condensed slab-serif capitals (`A–Z` + Polish diacritics) digitized from Harvard Library monochrome blue-on-cream plate `mab_31962004370197` Plate 3, p. 4 (Public Domain).
+
+![MAB Condensed Caps (16-row) specimen](previews/mab-condensed-caps-16.png)
+
+### Italian Cutwork Roman (13-row) (`italian-cutwork-roman-13`)
+Classic bold 13-row Roman serif filet & cutwork capitals (A–Z + Polish diacritics) digitized from *A Variety of Italian Cutwork* (Boston, pp. 24–25; Archive.org `varietyitaliancu00bost`).
+
+![Italian Cutwork Roman (13-row) specimen](previews/italian-cutwork-roman-13.png)
+
+### Kirchmaier Mini (5-row) (`kirchmaier-mini-5`)
+Ultra-compact 5-row Victorian serif filet crochet capitals, numerals, and Polish diacritics (A–Z, 0–9 + PL) digitized from *The New Filet Crochet Book, Vol. 2* (Hugo W. Kirchmaier, No. 64, p. 35).
+
+![Kirchmaier Mini (5-row) specimen](previews/kirchmaier-mini-5.png)
+
+### Kirchmaier Tuscan (14-row) (`kirchmaier-tuscan-14`)
+Bold 14-row Victorian Tuscan serif capitals, matching 11-row numerals, and Polish diacritics (A–Z, 0–9 + PL) digitized from *The New Filet Crochet Book, Vol. 2* (Hugo W. Kirchmaier, Nos. 69–70, p. 36).
+
+![Kirchmaier Tuscan (14-row) specimen](previews/kirchmaier-tuscan-14.png)
+
+### Italian Cutwork Openwork (18-row) (`italian-cutwork-openwork-18`)
+Ornate 18-row pierced openwork Roman serif display capitals (A–Z + Polish diacritics) digitized from *A Variety of Italian Cutwork* (Boston, pp. 26–27; Archive.org `varietyitaliancu00bost`).
+
+![Italian Cutwork Openwork (18-row) specimen](previews/italian-cutwork-openwork-18.png)
+
+### MAB Didone Roman (12-row) (`mab-didone-12`)
+Complete 12-row bold Didone / Scotch Roman serif uppercase & lowercase alphabet (A–Z, a–z, . + full Polish diacritics) digitized from Harvard Library cross-stitch plates (`mab_31962004370189`, pp. 4–5).
+
+![MAB Didone Roman (12-row) specimen](previews/mab-didone-12.png)
+
+### MAB Didone Italic (12-row) (`mab-didone-italic-12`)
+Complete 12-row bold Didone italic uppercase & lowercase companion to `mab-didone-12` (A–Z, a–z, . + full Polish diacritics) digitized from Harvard Library cross-stitch plates (`mab_31962004370189`, pp. 8–9).
+
+![MAB Didone Italic (12-row) specimen](previews/mab-didone-italic-12.png)
+
+### MAB Slab Serif (7-row) (`mab-slab-7`)
+Chunky 7-row Clarendon / slab-serif uppercase & lowercase alphabet (A–Z, a–z + full Polish diacritics) digitized from Harvard Library cross-stitch plate (`mab_31962004370163`, p. 7).
+
+![MAB Slab Serif (7-row) specimen](previews/mab-slab-7.png)
+
+### MAB Roman Caps (10-row) (`mab-roman-10`)
+Classic 10-row Didone / Roman serif capitals, matching 9-row numerals, period, and Polish diacritics (A–Z, 0–9, . + PL) digitized from Harvard Library cross-stitch plate (`mab_31962004370163`, p. 5).
+
+![MAB Roman Caps (10-row) specimen](previews/mab-roman-10.png)
+
+### MAB Calligraphic Cursive (10-row) (`mab-cursive-10`)
+Graceful 10-row 19th-century calligraphic cursive uppercase & lowercase alphabet (A–Z, a–z, . + full Polish diacritics) digitized from Harvard Library cross-stitch plate (`mab_31962004370163`, p. 12).
+
+![MAB Calligraphic Cursive (10-row) specimen](previews/mab-cursive-10.png)
+
+### MAB Fraktur Caps (11-row) (`mab-fraktur-caps-11`)
+Ornate 11-row medieval Fraktur / Blackletter capitals (A–Z + Polish diacritics) digitized from Harvard Library blue-on-cream cross-stitch plate (`mab_31962004370197`, Plate 2, p. 3).
+
+![MAB Fraktur Caps (11-row) specimen](previews/mab-fraktur-caps-11.png)
+
+### MAB Egyptian Caps (11-row) (`mab-egyptian-caps-11`)
+Crisp 11-row bold Egyptian / slab-serif capitals (A–Z + Polish diacritics) digitized from Harvard Library blue-on-cream cross-stitch plate (`mab_31962004370197`, Plate 4, p. 5).
+
+![MAB Egyptian Caps (11-row) specimen](previews/mab-egyptian-caps-11.png)
+
+### Dillmont Uncial (20-row) (`dillmont-uncial-20`)
+Dramatic 20-row medieval Uncial / Celtic display capitals (A–Z + Polish diacritics) digitized from Thérèse de Dillmont's *Alphabete für die Stickerin* (DMC Library, Tafel 24; Archive.org `alphabetefrdiest00dill`).
+
+![Dillmont Uncial (20-row) specimen](previews/dillmont-uncial-20.png)
+
+### MAB Light Serif (7-row) (`mab-light-serif-7`)
+Delicate 7-row light 1-stitch Roman serif uppercase & lowercase alphabet (A–Z, a–z, . + full Polish diacritics) digitized from Harvard Library cross-stitch plate (`mab_31962004370189`, p. 7).
+
+![MAB Light Serif (7-row) specimen](previews/mab-light-serif-7.png)
+
+### MAB Gothic Caps (9-row) (`mab-gothic-caps-9`)
+Compact 9-row medieval Gothic / Lombardic capitals, old-style numerals, period, and Polish diacritics (A–Z, 0–9, . + PL) digitized from Harvard Library cross-stitch plate (`mab_31962004370163`, p. 3).
+
+![MAB Gothic Caps (9-row) specimen](previews/mab-gothic-caps-9.png)
+
+### MAB Script Mini 7 (`mab-script-mini-7`)
+Compact 7-row handwritten calligraphic script uppercase and lowercase alphabet with crafted J/j and Polish diacritics (Harvard Library 31962004370189, p. 11).
+
+![MAB Script Mini 7 specimen](previews/mab-script-mini-7.png)
+
+### Kirchmaier Serif Caps 7 (`kirchmaier-serif-caps-7`)
+Compact 7-row serif uppercase filet crochet alphabet with Polish diacritics (Cora Kirchmaier, Filet Crochet Vol. 2, 1915, p. 35, No. 63 + Y/Z insets).
+
+![Kirchmaier Serif Caps 7 specimen](previews/kirchmaier-serif-caps-7.png)
+
+### Kirchmaier Roman Caps 9 (`kirchmaier-roman-caps-9`)
+9-row Roman serif uppercase filet crochet alphabet with mid-stem spurs and Polish diacritics (Cora Kirchmaier, Filet Crochet Vol. 2, 1915, p. 35, No. 62).
+
+![Kirchmaier Roman Caps 9 specimen](previews/kirchmaier-roman-caps-9.png)
+
+### MAB Script Caps 9 (`mab-script-caps-9`)
+9-row flowing calligraphic script uppercase alphabet with crafted descending J and Polish diacritics (Harvard Library 31962004370163, p. 10).
+
+![MAB Script Caps 9 specimen](previews/mab-script-caps-9.png)
+
+### MAB Bold Italic 9 (`mab-bold-italic-9`)
+Bold 9-row italic serif uppercase alphabet with calligraphic old-style numerals 0–9, crafted I, and Polish diacritics (Harvard Library 31962004370163, p. 16).
+
+![MAB Bold Italic 9 specimen](previews/mab-bold-italic-9.png)
+
+### MAB Tuscan Caps 19 (`mab-tuscan-caps-19`)
+Tall 19-row condensed Tuscan display uppercase alphabet with bifurcated serifs, mid-stem spurs, composed W, and Polish diacritics (Harvard Library 31962004370197, Plate 5, p. 6).
+
+![MAB Tuscan Caps 19 specimen](previews/mab-tuscan-caps-19.png)
+
+### Dillmont Chancery Lower 7 (`dillmont-chancery-lower-7`)
+Graceful 7-row Chancery cursive Gothic lowercase alphabet with looped ascenders and Polish diacritics (Thérèse de Dillmont, Alphabete für die Stickerei, Tafel 12, upper set).
+
+![Dillmont Chancery Lower 7 specimen](previews/dillmont-chancery-lower-7.png)
+
+### Dillmont Fraktur Lower 8 (`dillmont-fraktur-lower-8`)
+Crisp 8-row Blackletter / Fraktur lowercase alphabet with Polish diacritics (Thérèse de Dillmont, Alphabete für die Stickerei, Tafel 12, lower set).
+
+![Dillmont Fraktur Lower 8 specimen](previews/dillmont-fraktur-lower-8.png)
+
+### Dillmont Tuscan Caps 25 (`dillmont-tuscan-caps-25`)
+Ornate 25-row Art Nouveau / Tuscan display uppercase alphabet with knotted crossbars, bifurcated serifs, and Polish diacritics (Thérèse de Dillmont, Alphabete für die Stickerei, Tafeln 25–26).
+
+![Dillmont Tuscan Caps 25 specimen](previews/dillmont-tuscan-caps-25.png)
+
+### Dillmont Heraldic Caps 32 (`dillmont-heraldic-caps-32`)
+Grand 32-row heraldic Roman display uppercase alphabet with internal cross ornaments, crafted I, and Polish diacritics (Thérèse de Dillmont, Alphabete für die Stickerei, Tafeln 26–28).
+
+![Dillmont Heraldic Caps 32 specimen](previews/dillmont-heraldic-caps-32.png)
+
+### Priscilla Blackletter Caps 27 (`priscilla-blackletter-caps-27`)
+Ornate 27-row dotted-stem Blackletter / Old English uppercase alphabet with crafted descending J and Polish diacritics (Belle Robinson, The Priscilla Netting Book, 1914, pp. 48–49, Fig. 108).
+
+![Priscilla Blackletter Caps 27 specimen](previews/priscilla-blackletter-caps-27.png)
+
+### Priscilla Floriated Script 23 (`priscilla-floriated-script-23`)
+Ornate 23-row floriated calligraphic script uppercase alphabet with floral blossom accents, crafted descending J, and Polish diacritics (Belle Robinson, The Priscilla Netting Book, 1914, pp. 46 & 49, Fig. 102).
+
+![Priscilla Floriated Script 23 specimen](previews/priscilla-floriated-script-23.png)
+
+### Priscilla Craft Caps 9 (`priscilla-craft-caps-9`)
+Compact 9-row Arts & Crafts diamond-serif uppercase alphabet with companion 6-row numerals, crafted X, and Polish diacritics (Belle Robinson, The Priscilla Netting Book, 1914, pp. 44–45, Figs. 99–100).
+
+![Priscilla Craft Caps 9 specimen](previews/priscilla-craft-caps-9.png)
+
+### Priscilla Numerals 12 (`priscilla-numerals-12`)
+Bold 12-row Didone / serif display numerals 0–9 (Belle Robinson, The Priscilla Netting Book, 1914, p. 45, Fig. 101).
+
+![Priscilla Numerals 12 specimen](previews/priscilla-numerals-12.png)
 
 ## Font Sources & License
 - **Priscilla Cross Stitch presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
