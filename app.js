@@ -210,6 +210,27 @@
     renderCanvas();
   }
 
+  function isLocalDevHost() {
+    return window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+  }
+
+  function isTrustedSoftwearOrigin(origin) {
+    if (origin === 'https://softwear-lab.github.io') return true;
+    if (window.location.origin && window.location.origin !== 'null' && origin === window.location.origin) return true;
+    if (window.location.protocol === 'file:' && origin === 'null') return true;
+    if (isLocalDevHost() && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) return true;
+    return false;
+  }
+
+  function getSoftwearParentTargetOrigin() {
+    if (window.location.origin && window.location.origin !== 'null') {
+      return window.location.origin;
+    }
+    return window.location.protocol === 'file:' ? '*' : 'https://softwear-lab.github.io';
+  }
+
   function applyLanguage(lang, broadcast = false) {
     currentLang = lang === 'pl' ? 'pl' : 'en';
     document.documentElement.lang = currentLang;
@@ -233,13 +254,14 @@
     if (broadcast) {
       try {
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: 'lang-change', lang: currentLang }, '*');
+          window.parent.postMessage({ type: 'lang-change', lang: currentLang }, getSoftwearParentTargetOrigin());
         }
       } catch (e) {}
     }
   }
 
   window.addEventListener('message', (e) => {
+    if (!isTrustedSoftwearOrigin(e.origin)) return;
     if (!e.data) return;
     if (e.data.type === 'theme-change' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
       applyTheme(e.data.theme);
@@ -1169,7 +1191,7 @@
           cols: exp.w,
           rows: exp.h,
           preferOriginal: true
-        }, '*');
+        }, getSoftwearParentTargetOrigin());
         showToast(t('toastSent'));
       } catch (err) {
         console.error(err);
