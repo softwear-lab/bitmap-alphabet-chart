@@ -36,6 +36,7 @@ Bit-exact 1-bit bitmap alphabet typesetter for machine knitting (Brother KH-930 
 <!-- Temporarily commented out: non-public-domain fonts
 | `script-italic-11` | **Script Italic 11** | `a–z`, `A–Z`, `0–9` | 18 (`ą–ż`, `Ą–Ż`) | 6 x-h · 11 cap · 5 desc |
 | `crossbar-lower-11` | **Crossbar Lower 11** | `a–z` | 9 (`ą–ż`) | 7 x-h · 11–12 asc · 6 desc |
+| `kirchmaier-script-caps-17` | **Kirchmaier Script Caps 17** | `A–Z` | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` | 17 cap · 0 desc |
 
 ### Script Italic 11 (`script-italic-11`)
 ![Script Italic 11 whole-alphabet specimen](previews/script-italic-11.png)
@@ -138,6 +139,11 @@ Vintage 9-row italic serif capitals, ampersand, numerals, and Polish diacritics 
 Vintage ornate script cross-stitch capitals, lowercase, period, and 18 Polish diacritics from red-on-cream plate `mab_31962004370171__p007__c01_alphabet.png`.
 
 ![Ornate Script 9 specimen](previews/mab-ornate-script-9.png)
+
+### Kirchmaier Script Caps 17 (`kirchmaier-script-caps-17`)
+17-mesh ornate filet crochet script capitals from *The New Filet Crochet Book, Number 1* (Hugo W. Kirchmaier, Toledo, Ohio, 1912; Plate XV, No. 55, p. 35; Public Domain), with constructed J and uppercase Polish diacritics.
+
+![Kirchmaier Script Caps 17 specimen](previews/kirchmaier-script-caps-17.png)
 
 ## Font Sources & License
 - **Priscilla Cross Stitch presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Cross-stitch charts sourced from pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
